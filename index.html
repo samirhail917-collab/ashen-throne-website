@@ -172,8 +172,8 @@ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{qi=+b.dataset.r*
 const meters={pk:[['Purple',96],['Void Domain',98],['Dragon State',90],['Black Hole',100]],pv:[['Gate of Babylon',98],['Doom Gate',100],['Sun Attack',94],['Blood Bending',88]]};
 for(const id in meters)document.getElementById(id).insertAdjacentHTML('afterend',meters[id].map(m=>`<div class="meter"><label><span>${m[0]}</span><b>${m[1]}%</b></label><div class="track"><div class="fill" data-w="${m[1]}"></div></div></div>`).join(''));
 // stagger reveal + meters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal,.power').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io2.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.power').forEach(el=>io2.observe(el));
 // nav + progress
 const links=[...document.querySelectorAll('nav a')];
 let ticking=false;
@@ -225,3 +225,68 @@ if(ring&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEac
 })();
 </script>
 </body></html>
+<style id="v6-design-fix">
+/* V6 design audit fixes — layout, spacing, overlap, contrast, phone */
+html{scroll-padding-top:84px}body{font-size:16px;-webkit-font-smoothing:antialiased}
+nav{min-height:64px;gap:18px}nav b{flex:0 0 auto}nav>div{display:flex;align-items:center;min-width:0}
+.hero{min-height:min(100svh,980px);padding:128px 5vw 76px}.hero>div{max-width:1100px;width:100%}
+.kicker{letter-spacing:.32em;line-height:1.7;text-wrap:balance}
+h1{font-size:clamp(58px,13vw,176px);margin-top:14px}
+.hero p{max-width:700px;text-wrap:balance}
+.btn{min-width:190px;text-align:center;margin:6px}
+.marquee div{padding-right:2em}
+section{width:100%;padding:clamp(58px,7vw,88px) 5vw}
+section+section{padding-top:clamp(34px,5vw,58px)}
+h2.sec{letter-spacing:.01em;text-wrap:balance}.sub{max-width:760px}
+.world{min-height:500px}.world div{left:0;right:0;padding:30px;background:linear-gradient(transparent,rgba(0,0,0,.72) 38%)}
+.world h3{font-size:clamp(38px,4.5vw,54px);line-height:1.02;margin:8px 0}.world p{max-width:520px;color:#f1eaff}
+.tag{display:block;line-height:1.6}
+.stats{align-items:stretch}.stat{border-radius:16px;display:grid;place-content:center;min-height:150px;padding:26px 16px}
+.stat b{line-height:1}.stat span{line-height:1.5}
+.ringwrap{padding:28px 0 8px;margin-inline:-2vw}
+.ring{height:400px}.ring figure{box-shadow:0 24px 60px #000a}
+.ring figcaption{padding:34px 14px 14px;line-height:1.25;text-align:center}
+.kgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.kcard{min-height:112px;display:flex;flex-direction:column;justify-content:center}
+.kcard h3{line-height:1.25;text-wrap:balance}.kcard p{color:#d9cdf3;margin-top:6px}
+.controls{align-items:stretch}.controls>*{min-width:0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.card{display:flex;flex-direction:column;height:100%}
+.card>div{flex:1}.card h3{line-height:1.25;text-wrap:balance}.card p{line-height:1.5;color:#d9cdf3}
+.badge{max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;box-shadow:0 6px 18px #0008}
+.powers{align-items:start}.power{padding:clamp(24px,3vw,36px)}
+.power h3{line-height:1.1}.chip{line-height:1.3}
+.meter label{gap:12px}.meter .track{border-radius:999px}.meter .fill{border-radius:999px}
+.reader{padding:clamp(24px,4vw,38px)}.reader blockquote{text-wrap:balance}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button,.reader button{border-radius:999px;min-height:46px;margin:0}
+.reader>button{margin-top:8px;margin-right:8px}
+.timeline{gap:clamp(24px,4vw,44px)}.tl article:last-child{padding-bottom:4px}
+.sell{align-items:stretch}.sell a{display:flex;flex-direction:column;gap:8px;min-height:190px}
+.sell h3{line-height:1.25}.sell b{line-height:1;margin-top:auto}.sell p{color:#d9cdf3}
+.throne-frame{margin:28px auto}.throne-copy h2{text-wrap:balance}
+footer{line-height:1.9}
+.modalbox{border-radius:18px}.modalbox>div{padding:clamp(24px,4vw,38px)}
+.modalbox h2{line-height:1.12;padding-right:42px;text-wrap:balance}
+#mm{color:var(--gold);font-weight:700;margin:12px 0}#mr{color:#e7ddff}
+.close{position:sticky;top:0;width:44px;height:44px;line-height:1}
+#topbtn{right:18px;bottom:18px}
+@media(max-width:800px){
+ html{scroll-padding-top:72px}nav{min-height:58px;padding:9px 4vw}nav a{padding:10px 0}
+ .hero{min-height:auto;padding:116px 6vw 64px}h1{font-size:clamp(54px,17vw,92px)}
+ .kicker{letter-spacing:.22em;font-size:11px}.hero p{font-size:16px}
+ .btn{display:block;width:min(100%,340px);margin:10px auto}
+ section{padding:52px 5vw}section+section{padding-top:36px}
+ .world{min-height:420px}.world div{padding:24px}
+ .stats{gap:12px}.stat{min-height:128px;padding:22px 10px}.stat b{font-size:42px}
+ .ring{height:318px}.ring figure{width:164px;height:272px;margin-left:-82px}
+ .kgrid{grid-template-columns:1fr 1fr;gap:10px}.kcard{min-height:104px;padding:18px}
+ .controls{top:62px;padding:10px}.controls input,.controls select{flex:1 1 100%}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}.card>div{padding:13px}.card h3{font-size:16px}
+ .badge{top:9px;left:9px;font-size:10px;padding:4px 8px}
+ .modalbox{max-height:94svh;overflow:auto}.modalbox img{height:42svh;max-height:42svh}
+ .throne-frame{width:min(340px,82vw)}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.kgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}h2.sec{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.marquee div,.ring{animation:none}}
+</style>
+
