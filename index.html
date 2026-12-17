@@ -1,292 +1,362 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ASHEN THRONE × VEXION — Samir Hail</title>
+<meta name="description" content="Two separate dark worlds. 136 warriors. 14 kingdoms. Kaelen Ash and Vexion.">
 <style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}body{background:#07030d;color:#fff;font-family:Inter,system-ui,Arial;line-height:1.6;overflow-x:clip}img{max-width:100%}
-:root{--red:#ff2038;--gold:#f5c542;--pur:#a855f7;--cyan:#22d3ee}
-#progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--pur));z-index:99;transform:scaleX(0);transform-origin:0 50%}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(7,3,13,.92);border-bottom:1px solid #ffffff14}
-nav b{letter-spacing:.25em}nav a{color:#fff;text-decoration:none;margin-left:22px;padding:10px 2px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}nav a:hover{color:var(--gold)}
-.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:120px 5vw 70px;overflow:hidden}
-.hero .bg{position:absolute;inset:0;background:url(assets/img/001-aurelion.jpg) center/cover;opacity:.32}
-.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,transparent,#07030d 75%),linear-gradient(transparent,#07030d)}
-.hero>div{position:relative;z-index:3}
-.kicker{letter-spacing:.4em;color:var(--gold);font-size:12px;animation:fadeUp 1s both}
-h1{font-size:clamp(64px,14vw,190px);line-height:.82;letter-spacing:-.02em;font-weight:900;text-transform:uppercase;position:relative;animation:fadeUp 1s .15s both}
-h1 span{background:linear-gradient(90deg,var(--red),var(--gold),var(--pur));-webkit-background-clip:text;color:transparent;background-size:200%;animation:shine 7s linear infinite}
-@keyframes shine{to{background-position:200%}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.hero p{max-width:760px;margin:24px auto;color:#e7ddff;font-size:18px;line-height:1.6;animation:fadeUp 1s .3s both}
-.btn{display:inline-block;margin:8px;padding:15px 28px;border:1px solid var(--gold);color:#000;background:var(--gold);font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));transition:.3s}
-.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 35px #f5c54288}.btn.ghost{background:transparent;color:#fff}
-.marquee{overflow:hidden;border-block:1px solid #f5c54255;background:#12051d;padding:14px 0;white-space:nowrap}
-.marquee div{display:inline-block;animation:mq 28s linear infinite;font-weight:900;letter-spacing:.3em;color:var(--gold)}
+:root{--bg:#07050d;--bg2:#0d0818;--panel:#120b22;--panel2:#180e2e;--ink:#f5efff;--mut:#cbbde8;--dim:#9a88c2;--gold:#f5c451;--gold2:#ffdf8a;--purple:#a855f7;--violet:#7c3aed;--red:#ff2e4d;--cyan:#37e6ff;--line:rgba(245,196,81,.28);--line2:rgba(168,85,247,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(255,46,77,.14),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(245,196,81,.12),transparent 60%)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,92vw);margin:0 auto;position:relative;z-index:1}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--gold),var(--purple),var(--cyan));z-index:200}
+nav{position:fixed;top:0;left:0;right:0;z-index:150;background:rgba(7,5,13,.92);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:15px;white-space:nowrap}.logo b{color:var(--gold)}
+.navlinks{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{padding:9px 12px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--mut);white-space:nowrap;border:1px solid transparent}
+.navlinks a:hover,.navlinks a.on{color:#fff;border-color:var(--line);background:rgba(245,196,81,.08)}
+section{padding:clamp(64px,9vw,110px) 0;position:relative;z-index:1}
+.kick{font-size:12px;font-weight:900;letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:.95;text-transform:uppercase}
+h2{font-size:clamp(38px,6vw,72px);margin:12px 0 14px}
+h2 .g{color:var(--gold)}h2 .p{color:var(--purple)}h2 .r{color:var(--red)}
+.sub{color:var(--mut);font-size:clamp(16px,2vw,19px);max-width:760px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-weight:900;letter-spacing:.12em;font-size:13px;text-transform:uppercase;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:.25s}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1000}
+.btn.ghost{background:rgba(168,85,247,.12);color:#fff;box-shadow:inset 0 0 0 1px var(--line2)}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:.5;filter:saturate(1.2) contrast(1.08)}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,5,13,.96) 18%,rgba(7,5,13,.55) 55%,rgba(7,5,13,.25)),linear-gradient(0deg,var(--bg),transparent 45%),linear-gradient(180deg,rgba(7,5,13,.7),transparent 35%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(58px,10.5vw,138px);letter-spacing:.01em}
+.glitch{position:relative;display:inline-block;color:#fff;text-shadow:4px 0 rgba(255,46,77,.75),-4px 0 rgba(55,230,255,.65)}
+.hero h1 .thin{display:block;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.hero p.lead{margin:22px 0 30px;font-size:clamp(17px,2.2vw,21px);color:#e9defc;max-width:620px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.stat b{font-family:Georgia,serif;font-size:42px;color:var(--gold);display:block;line-height:1}
+.stat span{font-size:11px;font-weight:900;letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:perspective(1100px) rotateY(-7deg) rotateX(2deg)}
+.collage figure{overflow:hidden;border:1px solid var(--line);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);position:relative;background:var(--panel)}
+.collage img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;transition:.6s}
+.collage figure:hover img{transform:scale(1.08)}
+.collage figure:first-child{grid-row:span 2}.collage figure:first-child img{aspect-ratio:3/5.2}
+.collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:11px;font-weight:900;letter-spacing:.18em;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(255,46,77,.16),rgba(245,196,81,.14),rgba(124,58,237,.2));overflow:hidden;padding:14px 0;position:relative;z-index:1}
+.mq{display:flex;gap:0;width:max-content;animation:mq 34s linear infinite;font-family:Georgia,serif;font-size:20px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.mq span{padding:0 22px}.mq i{color:var(--gold);font-style:normal}
 @keyframes mq{to{transform:translateX(-50%)}}
-section{padding:90px 5vw;max-width:1400px;margin:auto}
-h2.sec{font-size:clamp(38px,6vw,76px);text-transform:uppercase;line-height:.95}h2.sec span{color:var(--red)}
-.sub{color:#cbbde8;margin:14px 0 36px;max-width:800px;line-height:1.6}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}.reveal.in{opacity:1;transform:none}
-.worlds{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.world{position:relative;min-height:520px;overflow:hidden;border:1px solid #ffffff2a;border-radius:18px;transition:transform .25s ease}
-.world img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease}
-.world:hover img{transform:scale(1.05)}.world:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000e)}
-.world div{position:absolute;z-index:2;bottom:0;padding:32px}.tag{color:var(--gold);letter-spacing:.3em;font-size:11px}.world h3{font-size:52px;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{border:1px solid #ffffff22;padding:30px;text-align:center;background:linear-gradient(160deg,#1b0b2c,#0a0414)}
-.stat b{font-size:54px;color:var(--gold)}.stat span{display:block;letter-spacing:.25em;color:#cbbde8;font-size:12px;margin-top:6px}
-.ringwrap{perspective:1200px;overflow:hidden;padding:40px 0}
-.ring{position:relative;height:430px;transform-style:preserve-3d;animation:spin 44s linear infinite}.ring.paused{animation-play-state:paused}
-.ring:hover{animation-play-state:paused}
+/* SHOWCASE STRIP */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.strip figure{position:relative;overflow:hidden;height:340px;border:1px solid var(--line2);clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.7s;filter:saturate(1.15)}
+.strip figure:hover img{transform:scale(1.1) rotate(.6deg)}
+.strip figcaption{position:absolute;inset:auto 0 0;padding:44px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+.strip figcaption b{font-family:Georgia,serif;font-size:22px;text-transform:uppercase;display:block}
+.strip figcaption span{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.22em}
+/* WORLDS */
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:42px}
+.world{position:relative;overflow:hidden;min-height:620px;border:1px solid var(--line);display:flex;align-items:flex-end;clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
+.world img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:.8s}
+.world:hover img.bg{transform:scale(1.06)}
+.world:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,3,10,.97) 8%,rgba(5,3,10,.35) 55%,transparent)}
+.world .in{position:relative;z-index:2;padding:34px}
+.tag{display:inline-block;padding:7px 12px;font-size:11px;font-weight:900;letter-spacing:.22em;border:1px solid var(--gold);color:var(--gold);background:rgba(0,0,0,.55);margin-bottom:14px}
+.world h3{font-family:Georgia,serif;font-size:clamp(40px,5vw,64px);line-height:.95;text-transform:uppercase}
+.world p{color:#e6dbfa;margin:14px 0 20px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 12px;border:1px solid var(--line2);background:rgba(10,6,20,.72);font-size:12px;font-weight:800;letter-spacing:.06em}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+/* RING */
+.ringwrap{margin-top:20px;overflow:hidden;padding:56px 0 30px;perspective:1300px}
+.ring{position:relative;width:210px;height:290px;margin:0 auto;transform-style:preserve-3d;animation:spin 46s linear infinite}
+.ringwrap:hover .ring{animation-play-state:paused}
 @keyframes spin{to{transform:rotateY(360deg)}}
-.ring figure{position:absolute;left:50%;top:0;width:230px;height:360px;margin-left:-115px;overflow:hidden;border:2px solid var(--gold);border-radius:14px;backface-visibility:hidden;cursor:pointer}
-.ring img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}.ring figcaption{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,#000);font-weight:800;text-transform:uppercase}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.kcard{padding:24px;border:1px solid #ffffff22;border-radius:14px;background:#140826;cursor:pointer;transition:transform .25s ease,border-color .25s ease}.kcard:hover{transform:translateY(-4px);border-color:var(--red)}
-.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-input,select{padding:14px 18px;background:#140826;color:#fff;border:1px solid #ffffff33;border-radius:999px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
-.card{position:relative;overflow:hidden;border:1px solid #ffffff1f;border-radius:14px;background:#120722;cursor:pointer;transition:border-color .25s ease,transform .25s ease;content-visibility:auto;contain-intrinsic-size:auto 420px}
-.card img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:top;display:block;transition:transform .45s ease}
-.card:hover{transform:translateY(-4px);border-color:#f5c54266}.card:hover img{transform:scale(1.06)}
-.card div{padding:16px}.card h3{font-size:19px}.card p{color:#cbbde8;font-size:13px;margin-top:5px}
-.badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--red);padding:5px 10px;font-size:11px;font-weight:900;letter-spacing:.15em}
-.powers{display:grid;grid-template-columns:1fr 1fr;gap:24px}.power{border:1px solid #f5c54244;padding:34px;background:linear-gradient(160deg,#20082f,#0a0414)}
-.power h3{font-size:34px;margin-bottom:16px}.chip{display:inline-block;margin:5px;padding:9px 14px;border:1px solid #a855f788;border-radius:999px;transition:.25s}.chip:hover{background:var(--pur);transform:scale(1.08)}
-.sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.sell a{color:#fff;text-decoration:none;border:1px solid #f5c54255;padding:30px;background:linear-gradient(160deg,#1d0a30,#09040f);transition:.3s}
-.sell a:hover{transform:translateY(-8px);box-shadow:0 20px 50px #f5c54233}.sell b{font-size:42px;color:var(--gold)}
-footer{padding:50px 5vw;border-top:1px solid #ffffff22;text-align:center;color:#cbbde8}
-#modal{position:fixed;inset:0;background:#000e;z-index:80;display:none;place-items:center;padding:20px}#modal.open{display:grid}
-.modalbox{max-width:920px;width:100%;display:grid;grid-template-columns:1fr 1fr;background:#150a20;border:1px solid var(--gold);overflow:hidden;max-height:92svh;animation:pop .35s cubic-bezier(.2,1.4,.3,1)}
-@keyframes pop{from{transform:scale(.85) translateY(30px);opacity:0}}
-.modalbox img{width:100%;height:100%;max-height:92svh;object-fit:cover;object-position:top}.modalbox div{padding:34px;overflow:auto;line-height:1.7}
-.close{float:right;background:none;border:0;color:#fff;font-size:32px;cursor:pointer}
-@media(max-width:800px){.worlds,.powers,.modalbox{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav{gap:14px;padding:10px 4vw}nav b{font-size:13px;letter-spacing:.14em;white-space:nowrap}nav div{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav div::-webkit-scrollbar{display:none}nav a{margin-left:16px}.hero{padding:110px 5vw 56px}.world{min-height:400px}.ring figure{width:170px;height:280px;margin-left:-85px}.ring{height:330px}section{padding:56px 5vw}}
+.ring figure{position:absolute;inset:0;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer;backface-visibility:hidden}
+.ring img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ring figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.14em;background:linear-gradient(transparent,rgba(0,0,0,.92))}
+/* KINGDOMS */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:40px}
+.kcard{position:relative;overflow:hidden;height:300px;border:1px solid var(--line2);cursor:pointer;text-align:left;color:#fff;padding:0;background:var(--panel);font:inherit}
+.kcard img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.6s;opacity:.88}
+.kcard:hover img{transform:scale(1.09);opacity:1}
+.kcard .in{position:absolute;inset:auto 0 0;padding:52px 18px 18px;background:linear-gradient(transparent,rgba(4,2,9,.96))}
+.kcard b{font-family:Georgia,serif;font-size:24px;text-transform:uppercase;display:block;line-height:1.05}
+.kcard span{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.2em}
+/* WARRIORS */
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:36px 0 10px;position:sticky;top:74px;z-index:60;background:rgba(7,5,13,.94);padding:12px;border:1px solid var(--line)}
+.controls input,.controls select{width:100%;padding:15px 16px;background:#0f0920;color:#fff;border:1px solid var(--line2);font:inherit;font-weight:700;outline:none}
+.controls input:focus,.controls select:focus{border-color:var(--gold)}
+#count{color:var(--gold);font-weight:900;letter-spacing:.14em;font-size:12px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(168,85,247,.25);overflow:hidden;cursor:pointer;text-align:left;color:#fff;padding:0;font:inherit;transition:.3s;content-visibility:auto;contain-intrinsic-size:360px}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 1px rgba(245,196,81,.25)}
+.card .ph{overflow:hidden;position:relative}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;transition:.55s}
+.card:hover img{transform:scale(1.08)}
+.rank{position:absolute;top:10px;left:10px;padding:6px 10px;background:rgba(0,0,0,.72);border:1px solid var(--gold);color:var(--gold2);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.card .in{padding:15px 16px 17px}
+.card h3{font-family:Georgia,serif;font-size:20px;line-height:1.1;text-transform:uppercase}
+.card p{color:var(--dim);font-size:12px;font-weight:800;letter-spacing:.08em;margin-top:6px;text-transform:uppercase}
+/* POWERS */
+.powers{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:42px}
+.panel{background:linear-gradient(160deg,rgba(124,58,237,.18),rgba(18,11,34,.96) 45%);border:1px solid var(--line2);padding:32px;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+.panel h3{font-family:Georgia,serif;font-size:36px;text-transform:uppercase;margin-bottom:8px}
+.meter{margin:18px 0}.meter label{display:flex;justify-content:space-between;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.bar{height:9px;background:rgba(255,255,255,.09);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold),var(--purple));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+/* STORY */
+.reader{margin-top:40px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,46,77,.12),rgba(18,11,34,.97) 50%);padding:clamp(26px,5vw,52px)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:12px 20px;background:transparent;color:var(--mut);border:1px solid var(--line2);font:inherit;font-weight:900;letter-spacing:.12em;cursor:pointer;text-transform:uppercase;font-size:12px}
+.tab.on{background:var(--gold);color:#1a1000;border-color:var(--gold)}
+#quote{font-family:Georgia,serif;font-size:clamp(26px,4vw,44px);line-height:1.2;min-height:150px}
+#qmeta{color:var(--gold);font-weight:900;letter-spacing:.2em;font-size:12px;margin:18px 0 24px;text-transform:uppercase}
+.timelines{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.tl{border-left:2px solid var(--line);padding-left:24px}
+.tl h3{font-family:Georgia,serif;font-size:30px;text-transform:uppercase;margin-bottom:18px}
+.tl li{list-style:none;position:relative;padding:0 0 20px;color:var(--mut)}
+.tl li:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.tl b{color:#fff;display:block}
+/* SELL */
+.sell{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+.pack{background:linear-gradient(170deg,#1d1138,#0d0818);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column;transition:.3s}
+.pack:hover{transform:translateY(-6px);border-color:var(--gold)}
+.pack .price{font-family:Georgia,serif;font-size:48px;color:var(--gold)}
+.pack h3{font-size:21px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0}
+.pack p{color:var(--mut);flex:1;margin-bottom:22px}
+footer{border-top:1px solid var(--line);padding:54px 0 44px;position:relative;z-index:1;background:rgba(5,3,10,.8)}
+.foot{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot .big{font-family:Georgia,serif;font-size:clamp(30px,5vw,54px);text-transform:uppercase}
+.foot a{color:var(--gold);font-weight:900;letter-spacing:.1em;font-size:13px;margin-right:18px}
+/* MODAL */
+#modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,2,7,.88)}
+#modal.open{display:flex}
+.mbox{width:min(920px,100%);max-height:92svh;overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;background:#120b22;border:1px solid var(--gold);position:relative}
+.mbox img{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:top}
+.mbox .in{padding:36px}
+.mbox h3{font-family:Georgia,serif;font-size:clamp(34px,5vw,54px);line-height:.95;text-transform:uppercase;margin:10px 0 16px}
+.mbox p{color:var(--mut);font-size:17px}
+#close{position:absolute;top:12px;right:12px;width:46px;height:46px;border:1px solid var(--gold);background:rgba(0,0,0,.7);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+#topbtn{position:fixed;right:18px;bottom:18px;z-index:140;width:52px;height:52px;border:1px solid var(--gold);background:#140c26;color:var(--gold);font-size:20px;cursor:pointer;display:none}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid,.worlds,.powers,.timelines{grid-template-columns:1fr}.collage{transform:none;max-width:520px}.strip{grid-template-columns:1fr 1fr}.strip figure{height:260px}.world{min-height:520px}.controls{grid-template-columns:1fr;top:66px}.mbox{grid-template-columns:1fr}.mbox img{min-height:0;max-height:44svh}.navlinks a{padding:9px 8px}}
+@media(max-width:540px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:16px}.strip{grid-template-columns:1fr}.hero{padding-top:104px}.stats{gap:20px}.stat b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
 <div id="progress"></div>
-<nav><b>ASHEN ✦ VEXION</b><div><a href="#worlds">Worlds</a><a href="#gods">Gods</a><a href="#kingdoms">Kingdoms</a><a href="#characters">Warriors</a><a href="#powers">Powers</a><a href="#story">Story</a><a href="#sell">Packs</a></div></nav>
-<header class="hero"><div class="bg"></div><div>
-<div class="kicker">TWO SEPARATE WORLDS · SAMIR HAIL</div>
-<h1 class="glitch" data-t="ASHEN THRONE">ASHEN<br><span>THRONE</span></h1>
-<p>14 kingdoms. 136 warriors. Gods, kings, queens, generals, commanders and foot soldiers who kill and die on screen. Glory. Blood. Emotion. Doom.</p>
-<a class="btn" href="#characters">Meet 136 warriors</a><a class="btn ghost" href="#gods">God ring</a>
-</div></header>
-<div class="marquee"><div id="mq"></div></div>
-<section id="worlds" class="reveal"><h2 class="sec">Two <span>worlds</span></h2><p class="sub">Separate stories. Not connected. Kaelen's world runs on Seals. Vexion's new world runs on Gates of Aura.</p>
+<nav><div class="wrap navin"><a class="logo" href="#top">ASHEN <b>THRONE</b> × VEXION</a>
+<div class="navlinks"><a href="#worlds">Worlds</a><a href="#gods">Gods</a><a href="#kingdoms">Kingdoms</a><a href="#warriors">136 Warriors</a><a href="#powers">Powers</a><a href="#story">Story</a><a href="#sell">Packs</a></div></div></nav>
+
+<header class="hero" id="top">
+<div class="hero-bg"><img src="assets/img/001-aurelion.jpg" alt="Aurelion, Golden Dragon God"></div>
+<div class="wrap hero-grid">
+<div>
+<div class="kick">Samir Hail · Dark Manga Worlds · 16+</div>
+<h1><span class="glitch">Ashen</span><span class="thin">Throne</span><span class="glitch">× Vexion</span></h1>
+<p class="lead">Two separate worlds. One empty seat nobody can hold. Kaelen Ash, the Seal-less boy with purple flame. Vexion, the golden-haired baby of chains. 136 warriors. 14 kingdoms. Blood, aura, and gods who feel almost nothing.</p>
+<div class="hero-cta"><a class="btn gold" href="#warriors">Meet 136 Warriors</a><a class="btn ghost" href="#gods">God Ring</a></div>
+<div class="stats">
+<div class="stat"><b data-n="136">0</b><span>Warriors</span></div>
+<div class="stat"><b data-n="14">0</b><span>Kingdoms</span></div>
+<div class="stat"><b data-n="14">0</b><span>Gods</span></div>
+<div class="stat"><b data-n="36">0</b><span>Vexion Chapters</span></div>
+</div></div>
+<div class="collage" id="collage">
+<figure><img src="assets/img/000-kaelen-ash.jpg" alt="Kaelen Ash"><figcaption>KAELEN ASH · SEAL-LESS</figcaption></figure>
+<figure><img src="assets/img/100-vexion-of-chains-and-storm.jpg" alt="Vexion"><figcaption>VEXION · GOLDEN HAIR</figcaption></figure>
+<figure><img src="assets/img/050-morvana.jpg" alt="Morvana"><figcaption>MORVANA · SOUL COLLECTOR</figcaption></figure>
+</div></div></header>
+
+<div class="marquee"><div class="mq" id="mq"></div></div>
+
+<section><div class="wrap reveal">
+<div class="kick">The Showcase</div><h2>Faces of <span class="r">Doom</span></h2>
+<p class="sub">Gods, queens, dragon kings and soul collectors — every face below is from the books. Tap any warrior further down to open their card.</p>
+<div class="strip" id="strip"></div>
+</div></section>
+
+<section id="worlds"><div class="wrap reveal">
+<div class="kick">Two Worlds · Never Merged</div><h2>Choose Your <span class="g">World</span></h2>
+<p class="sub">Kaelen's story and Vexion's story are not connected. Different worlds, different power systems, different thrones.</p>
 <div class="worlds">
-<article class="world tilt"><img src="assets/img/000-kaelen-ash.jpg" alt="Kaelen Ash" decoding="async"><div><span class="tag">WORLD ONE · SEALS</span><h3>Kaelen Ash</h3><p>White hair. Purple flame. Seal-less, above the system. Aurelion the Golden Dragon God is his friend.</p></div></article>
-<article class="world tilt"><img src="assets/img/100-vexion-of-chains-and-storm.jpg" alt="Vexion" decoding="async"><div><span class="tag">NEW WORLD · GATES OF AURA</span><h3>Vexion</h3><p>Golden hair. Chains. Gate of Babylon. Morvana collects souls. Gate 9, the Doom Gate, is his alone.</p></div></article>
+<article class="world"><img class="bg" src="assets/img/000-kaelen-ash.jpg" alt="Kaelen Ash">
+<div class="in"><span class="tag">WORLD ONE · THE SEALS</span><h3>Kaelen Ash</h3>
+<p>White hair. Purple flame horns. Black-and-white robe. No golden scales — gold belongs to Aurelion, his friend, the Golden Dragon God. Every fighter carries a Seal that eats their feelings. Kaelen carries none.</p>
+<div class="chips"><span class="chip">Blue · Red · Purple</span><span class="chip">Blue Fire</span><span class="chip">RCT Healing</span><span class="chip">Void Domain</span><span class="chip">Black Hole</span><span class="chip">Dragon State</span></div></div></article>
+<article class="world"><img class="bg" src="assets/img/100-vexion-of-chains-and-storm.jpg" alt="Vexion">
+<div class="in"><span class="tag">NEW WORLD · GATES OF AURA</span><h3>Vexion</h3>
+<p>Golden hair. Chains. Gate of Babylon. A baby found in Chainfall who grows into the only boy who can open Gate 9 — the Doom Gate. Morvana collects the souls. Aurelion watches as his friend.</p>
+<div class="chips"><span class="chip">Gate of Babylon</span><span class="chip">Golden + White Fire</span><span class="chip">Black Fire</span><span class="chip">Sun Attack</span><span class="chip">Blood Bending</span><span class="chip">Doom Gate</span></div></div></article>
+</div></div></section>
+
+<section id="gods"><div class="wrap reveal">
+<div class="kick">Seal 8 · Above Kings</div><h2>The <span class="p">God Ring</span></h2>
+<p class="sub">Fourteen gods, one over every kingdom. Hover to hold the ring still. Tap a god to open their card.</p>
+<div class="ringwrap"><div class="ring" id="ring"></div></div>
 </div></section>
-<section class="reveal"><div class="stats">
-<div class="stat"><b data-n="136">0</b><span>WARRIORS</span></div><div class="stat"><b data-n="14">0</b><span>KINGDOMS</span></div>
-<div class="stat"><b data-n="14">0</b><span>GODS</span></div><div class="stat"><b data-n="36">0</b><span>VEXION CHAPTERS</span></div></div></section>
-<section id="gods" class="reveal"><h2 class="sec">God <span>ring</span></h2><p class="sub">Hover to stop the ring. Tap a god to open.</p><div class="ringwrap"><div class="ring" id="ring"></div></div></section>
-<section id="kingdoms" class="reveal"><h2 class="sec">14 <span>kingdoms</span></h2><p class="sub">Tap a kingdom to filter its warriors. Hierarchy: 1 God, King + Queen, Generals, Commanders, at least 3 Foot Soldiers.</p><div class="kgrid" id="kgrid"></div></section>
-<section id="characters"><h2 class="sec reveal">All <span>136 warriors</span></h2><p class="sub reveal" id="count"></p>
-<div class="controls"><input id="q" placeholder="Search name..."><select id="fk"><option value="">All kingdoms</option></select><select id="fr"><option value="">All ranks</option></select></div>
-<div class="grid" id="grid"></div></section>
-<section id="powers" class="reveal"><h2 class="sec">Powers</h2><div class="powers">
-<div class="power"><h3>Kaelen Ash</h3><div id="pk"></div></div>
-<div class="power"><h3>Vexion</h3><div id="pv"></div></div></div></section>
-<section id="story" class="reveal"><h2 class="sec">The <span>story</span></h2><p class="sub">Book 1: Kaelen, 20 chapters, from birth and home to the Ashen Throne. Vexion story: baby to Doom Throne, 36 chapters, master Orvane, Morvana, Aurelion his friend, battles, blood, aura, foot soldiers killing and dying, MC kills without thinking. Dark tone. 16+.</p></section>
-<section id="sell" class="reveal"><h2 class="sec">Premium <span>packs</span></h2><div class="sell">
-<a href="https://samirhail917-collab.github.io/sell-website-templates-pack/"><h3>Website Templates</h3><b>$29</b><p>Live preview</p></a>
-<a href="https://samirhail917-collab.github.io/sell-video-editing-pack/"><h3>Video Editing Pack</h3><b>$29</b><p>Live preview</p></a>
-<a href="https://samirhail917-collab.github.io/sell-ui-kit-pack/"><h3>UI Kit</h3><b>$29</b><p>Live preview</p></a>
-<a href="https://samirhail917-collab.github.io/sell-all-in-one-creator-bundle/"><h3>All-in-One Bundle</h3><b>$29</b><p>All 3 packs</p></a>
+
+<section id="kingdoms"><div class="wrap reveal">
+<div class="kick">1 God → King + Queen → Generals → Commanders → Foot Soldiers</div>
+<h2>14 <span class="g">Kingdoms</span></h2>
+<p class="sub">Every kingdom follows the same order of power. Tap a kingdom to filter the warriors below.</p>
+<div class="kgrid" id="kgrid"></div>
 </div></section>
-<footer>ASHEN THRONE × VEXION · Samir Hail · <a style="color:var(--gold)" href="https://github.com/samirhail917-collab">GitHub</a> · <a style="color:var(--gold)" href="https://www.linkedin.com/in/samir-hail-8257ab448/">LinkedIn</a></footer>
-<div id="modal"><div class="modalbox"><img id="mi"><div><button class="close" aria-label="Close" onclick="closeM()">×</button><h2 id="mn"></h2><p id="mm"></p><p id="mr"></p></div></div></div>
+
+<section id="warriors"><div class="wrap reveal">
+<div class="kick">Complete Cast</div><h2>All <span class="r">136</span> Warriors</h2>
+<p class="sub">Every character, every image. Search a name, pick a kingdom, pick a rank.</p>
+<div class="controls">
+<input id="q" type="search" placeholder="Search warriors… Kaelen, Morvana, Aurelion">
+<select id="fk"><option value="">All Kingdoms</option></select>
+<select id="fr"><option value="">All Ranks</option></select>
+</div>
+<div id="count"></div><div class="grid" id="grid"></div>
+</div></section>
+
+<section id="powers"><div class="wrap reveal">
+<div class="kick">Power Systems</div><h2>Seals vs <span class="p">Gates</span></h2>
+<div class="powers">
+<div class="panel"><h3>Kaelen · Seals</h3><p class="sub">Higher Seal, stronger fighter — and fewer feelings left. Kaelen is Seal-less and keeps them all.</p>
+<div class="meter"><label><span>Hollow Purple</span><span>96</span></label><div class="bar"><i data-w="96"></i></div></div>
+<div class="meter"><label><span>Void Domain</span><span>98</span></label><div class="bar"><i data-w="98"></i></div></div>
+<div class="meter"><label><span>Black Hole</span><span>100</span></label><div class="bar"><i data-w="100"></i></div></div>
+<div class="meter"><label><span>RCT Healing</span><span>92</span></label><div class="bar"><i data-w="92"></i></div></div></div>
+<div class="panel"><h3>Vexion · Gates</h3><p class="sub">Nine inner gates opened by training, pain, blood and will. Gate 9 is the Doom Gate. Vexion only.</p>
+<div class="meter"><label><span>Gate of Babylon</span><span>97</span></label><div class="bar"><i data-w="97"></i></div></div>
+<div class="meter"><label><span>Sun Attack</span><span>95</span></label><div class="bar"><i data-w="95"></i></div></div>
+<div class="meter"><label><span>Blood Bending</span><span>90</span></label><div class="bar"><i data-w="90"></i></div></div>
+<div class="meter"><label><span>Doom Gate</span><span>100</span></label><div class="bar"><i data-w="100"></i></div></div></div>
+</div></div></section>
+
+<section id="story"><div class="wrap reveal">
+<div class="kick">Chapter Teaser</div><h2>Story <span class="g">Starts</span></h2>
+<div class="reader">
+<div class="tabs"><button class="tab on" data-w="kaelen">Kaelen · Book 1</button><button class="tab" data-w="vexion">Vexion · New World</button></div>
+<div id="quote"></div><div id="qmeta"></div>
+<button class="btn ghost" id="prevq">← Prev</button> <button class="btn gold" id="nextq">Next →</button>
+</div>
+<div class="timelines">
+<div class="tl"><h3>Kaelen</h3><ul>
+<li><b>Ashford Village</b>Home, mother Elira, father Dain, first master Tomas Red.</li>
+<li><b>Father Falls</b>Dain dies protecting home. Mother captured alive.</li>
+<li><b>Blue, Red, Purple</b>The boy who feels everything learns to erase.</li>
+<li><b>Aurelion</b>The Golden Dragon God becomes his friend and teacher.</li>
+<li><b>The Ashen Throne</b>Chapter 20. The door opens. Something older wakes.</li></ul></div>
+<div class="tl"><h3>Vexion</h3><ul>
+<li><b>Baby of Chains</b>Born in Chainfall, golden hair, chains already moving.</li>
+<li><b>Master Orvane</b>Master and student. Orvane dies protecting him.</li>
+<li><b>Morvana</b>The soul collector chooses the boy who kills without thinking.</li>
+<li><b>Fourteen Kingdoms Bleed</b>Foot soldiers kill and die. Aura breaks armies.</li>
+<li><b>Doom Throne</b>36 chapters to the seat at the end of the new world.</li></ul></div>
+</div></div></section>
+
+<section id="sell"><div class="wrap reveal">
+<div class="kick">Premium Packs · Live Previews</div><h2>Creator <span class="g">Packs</span></h2>
+<p class="sub">The same dark-luxury design energy, packed for creators and businesses. Preview free, buy by DM on LinkedIn.</p>
+<div class="sell">
+<article class="pack"><div class="price">$29</div><h3>Website Templates Pack</h3><p>Luxury, portfolio, restaurant and e-commerce templates with live previews.</p><a class="btn gold" href="https://samirhail917-collab.github.io/sell-website-templates-pack/" target="_blank" rel="noopener">Live Preview</a></article>
+<article class="pack"><div class="price">$29</div><h3>Video Editing Pack</h3><p>Caption presets, thumbnail templates, script hooks and motion graphics guides.</p><a class="btn gold" href="https://samirhail917-collab.github.io/sell-video-editing-pack/" target="_blank" rel="noopener">Live Preview</a></article>
+<article class="pack"><div class="price">$29</div><h3>UI Kit Pack</h3><p>App screens, website sections and components in dark luxury style.</p><a class="btn gold" href="https://samirhail917-collab.github.io/sell-ui-kit-pack/" target="_blank" rel="noopener">Live Preview</a></article>
+<article class="pack"><div class="price">$29</div><h3>All-in-One Creator Bundle</h3><p>All three packs together — websites, video editing and UI kit.</p><a class="btn gold" href="https://samirhail917-collab.github.io/sell-all-in-one-creator-bundle/" target="_blank" rel="noopener">Live Preview</a></article>
+</div></div></section>
+
+<footer><div class="wrap foot">
+<div><div class="big">Ashen Throne × Vexion</div><p class="sub">Two separate worlds by Samir Hail. Dark tone. 16+.</p></div>
+<div><a href="https://github.com/samirhail917-collab" target="_blank" rel="noopener">GITHUB</a><a href="https://www.linkedin.com/in/samir-hail-8257ab448/" target="_blank" rel="noopener">LINKEDIN</a><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="mbox">
+<button id="close" aria-label="Close">×</button>
+<img id="mi" alt=""><div class="in"><span class="tag" id="mtag"></span><h3 id="mn"></h3><p id="mr"></p><p id="mm" style="margin-top:18px;color:var(--gold);font-weight:900;letter-spacing:.12em"></p></div>
+</div></div>
+<button id="topbtn" aria-label="Back to top">↑</button>
+
 <script>
 const DATA=[{"name": "Kaelen Ash", "rank": "MC", "seal": 9, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "MC Seal-less, above the system. White hair, purple flame horns, black-and-white robe. NO golden scales.", "new": false, "orig_name": "Kaelen Ash", "img": "assets/img/000-kaelen-ash.jpg"}, {"name": "Aurelion", "rank": "God", "seal": 8, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "God of Golden Dragon Empire. Golden Dragon friend", "new": false, "orig_name": "Aurelion", "img": "assets/img/001-aurelion.jpg"}, {"name": "Primarch Aurek", "rank": "King", "seal": 7, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "King of Golden Dragon Empire. Golden Dragon king", "new": false, "orig_name": "Primarch Aurek", "img": "assets/img/002-primarch-aurek.jpg"}, {"name": "Seraphine", "rank": "Queen", "seal": 7, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "Queen of Golden Dragon Empire. Elf/Myth love interest", "new": false, "orig_name": "Seraphine", "img": "assets/img/003-seraphine.jpg"}, {"name": "Aurendel the Golden", "rank": "General", "seal": 5, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "General of Golden Dragon Empire. Golden-armoured general with sun-bright hair and a spear of dawn light", "new": true, "orig_file": "download__90.jpg", "orig_name": "Aurendel the Golden", "img": "assets/img/004-aurendel-the-golden.jpg"}, {"name": "Shams", "rank": "Commander", "seal": 3, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "Commander of Golden Dragon Empire. Golden Dragon temple", "new": false, "orig_name": "Shams", "img": "assets/img/005-shams.jpg"}, {"name": "Soren", "rank": "Commander", "seal": 3, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "Commander of Golden Dragon Empire. Golden Dragon mage", "new": false, "orig_name": "Soren", "img": "assets/img/006-soren.jpg"}, {"name": "Silver Wing", "rank": "Foot Soldier", "seal": 1, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "Foot Soldier of Golden Dragon Empire. Ornate silver-and-blue foot knight of the royal guard line, spear and short sword", "new": true, "orig_file": "download__93.jpg", "orig_name": "Silver Wing", "img": "assets/img/007-silver-wing.jpg"}, {"name": "Elven Spear Guard", "rank": "Foot Soldier", "seal": 1, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "Foot Soldier of Golden Dragon Empire. Masked elven palace guard with a leaf-bladed spear, standing watch for centuries", "new": true, "orig_file": "Elven_Guard.jpg", "orig_name": "Elven Spear Guard", "img": "assets/img/008-elven-spear-guard.jpg"}, {"name": "Spear Army", "rank": "Foot Soldier", "seal": 1, "kingdom": "Golden Dragon Empire", "side": "Kaelen side", "role": "Foot Soldier of Golden Dragon Empire. Knight Kingdoms", "new": false, "orig_name": "Spear Army", "img": "assets/img/009-spear-army.jpg"}, {"name": "Nelecar of Winter", "rank": "God", "seal": 8, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "God of Elf/Myth. Antlered winter giant-god whose ice spear freezes armies where they stand", "new": true, "orig_file": "Nelecar_of_Winter.jpg", "orig_name": "Nelecar of Winter", "img": "assets/img/010-nelecar-of-winter.jpg"}, {"name": "King Thalion", "rank": "King", "seal": 7, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "King of Elf/Myth. Elf king", "new": false, "orig_name": "King Thalion", "img": "assets/img/011-king-thalion.jpg"}, {"name": "Queen Vaelith", "rank": "Queen", "seal": 7, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "Queen of Elf/Myth. Elf queen", "new": false, "orig_name": "Queen Vaelith", "img": "assets/img/012-queen-vaelith.jpg"}, {"name": "Vaitas", "rank": "General", "seal": 5, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "General of Elf/Myth. Elf Snake Prince", "new": false, "orig_name": "Vaitas", "img": "assets/img/013-vaitas.jpg"}, {"name": "Vael the Pale Elf", "rank": "General", "seal": 4, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "General of Elf/Myth. Pale shadow-elf general with bow and blood-tipped dagger, a silent forest killer", "new": true, "orig_file": "elf__rupid79__Lee_jung-myung.jpg", "orig_name": "Vael the Pale Elf", "img": "assets/img/014-vael-the-pale-elf.jpg"}, {"name": "Dessaer, Elf Blade", "rank": "Commander", "seal": 3, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "Commander of Elf/Myth. Green-and-gold elf commander whose long curved blade dances like falling leaves", "new": true, "orig_file": "Dessaer.jpg", "orig_name": "Dessaer, Elf Blade Captain", "img": "assets/img/015-dessaer-elf-blade.jpg"}, {"name": "Corvin Hale", "rank": "Commander", "seal": 3, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "Commander of Elf/Myth. Twin-sword hunter commander with a war owl that spots enemies from the sky", "new": true, "orig_file": "download__80.jpg", "orig_name": "Corvin Hale", "img": "assets/img/016-corvin-hale.jpg"}, {"name": "Morvain, Ghost Archer", "rank": "Foot Soldier", "seal": 1, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "Foot Soldier of Elf/Myth. Undead horse-archer foot soldier whose bone bow fires green soul-arrows through walls", "new": true, "orig_file": "ghost_archer__Hung-wen_Chang.jpg", "orig_name": "Morvain, Ghost Archer", "img": "assets/img/017-morvain-ghost-archer.jpg"}, {"name": "Hooded Spear", "rank": "Foot Soldier", "seal": 1, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "Foot Soldier of Elf/Myth. Masked black-armour spearman sent in silent ranks to kill in the dark", "new": true, "orig_file": "Spearman__HaDong_Song.jpg", "orig_name": "Hooded Spear", "img": "assets/img/018-hooded-spear.jpg"}, {"name": "Izou", "rank": "Foot Soldier", "seal": 1, "kingdom": "Elf/Myth", "side": "Elf/Myth", "role": "Foot Soldier of Elf/Myth. Rain Swordsman", "new": false, "orig_name": "Izou", "img": "assets/img/019-izou.jpg"}, {"name": "Ser Galahad", "rank": "God", "seal": 8, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "God of Knight Kingdoms. Knight holy", "new": false, "orig_name": "Ser Galahad", "img": "assets/img/020-ser-galahad.jpg"}, {"name": "King Aldric", "rank": "King", "seal": 7, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "King of Knight Kingdoms. Knight king", "new": false, "orig_name": "King Aldric", "img": "assets/img/021-king-aldric.jpg"}, {"name": "Elowen", "rank": "Queen", "seal": 7, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "Queen of Knight Kingdoms. Elf bard", "new": false, "orig_name": "Elowen", "img": "assets/img/022-elowen.jpg"}, {"name": "Ser Wei", "rank": "General", "seal": 5, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "General of Knight Kingdoms. Knight Orders", "new": false, "orig_name": "Ser Wei", "img": "assets/img/023-ser-wei.jpg"}, {"name": "Ivan the Red Lion", "rank": "General", "seal": 5, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "General of Knight Kingdoms. Red-maned lion general in silver plate whose roar Seal breaks enemy courage", "new": true, "orig_file": "Ivan.jpg", "orig_name": "Ivan the Red Lion", "img": "assets/img/024-ivan-the-red-lion.jpg"}, {"name": "Tomas Red", "rank": "Commander", "seal": 3, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "Commander of Knight Kingdoms. Knight commander first master", "new": false, "orig_name": "Tomas Red", "img": "assets/img/025-tomas-red.jpg"}, {"name": "Lord Fenris", "rank": "Commander", "seal": 3, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "Commander of Knight Kingdoms. Knight north lord", "new": false, "orig_name": "Lord Fenris", "img": "assets/img/026-lord-fenris.jpg"}, {"name": "Bram Keller", "rank": "Foot Soldier", "seal": 1, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "Foot Soldier of Knight Kingdoms. Common armored swordsman foot soldier holding the line in ruined streets", "new": true, "orig_file": "download__55.jpg", "orig_name": "Bram Keller", "img": "assets/img/027-bram-keller.jpg"}, {"name": "Leonis Hart", "rank": "Foot Soldier", "seal": 1, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "Foot Soldier of Knight Kingdoms. Lion-helmed knight foot soldier leading the lion guard in close battle", "new": true, "orig_file": "Armor.jpg", "orig_name": "Leonis Hart", "img": "assets/img/028-leonis-hart.jpg"}, {"name": "Lord Bramm", "rank": "Foot Soldier", "seal": 1, "kingdom": "Knight Kingdoms", "side": "Knight Kingdoms", "role": "Foot Soldier of Knight Kingdoms. Knight noble", "new": false, "orig_name": "Lord Bramm", "img": "assets/img/029-lord-bramm.jpg"}, {"name": "Malachar", "rank": "God", "seal": 8, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "God of Blood Spear Clan. Hell Black Demon", "new": false, "orig_name": "Malachar", "img": "assets/img/030-malachar.jpg"}, {"name": "Rian Bloodspear", "rank": "King", "seal": 7, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "King of Blood Spear Clan. Blood Spear Clan", "new": false, "orig_name": "Rian Bloodspear", "img": "assets/img/031-rian-bloodspear.jpg"}, {"name": "Natasha", "rank": "Queen", "seal": 7, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "Queen of Blood Spear Clan. Modern assassin", "new": false, "orig_name": "Natasha", "img": "assets/img/032-natasha.jpg"}, {"name": "Kaan the Elephant Rider", "rank": "General", "seal": 4, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "General of Blood Spear Clan. War-elephant general who charges through shield walls with twin curved blades", "new": true, "orig_file": "download__40.jpg", "orig_name": "Kaan the Elephant Rider", "img": "assets/img/033-kaan-the-elephant-rider.jpg"}, {"name": "Bjorn Bloodhorn", "rank": "Commander", "seal": 3, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "Commander of Blood Spear Clan. Blood Spear barbarian", "new": false, "orig_name": "Bjorn Bloodhorn", "img": "assets/img/034-bjorn-bloodhorn.jpg"}, {"name": "Gorath", "rank": "Commander", "seal": 3, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "Commander of Blood Spear Clan. Skull Beast", "new": false, "orig_name": "Gorath", "img": "assets/img/035-gorath.jpg"}, {"name": "Beast of Darkness", "rank": "Foot Soldier", "seal": 1, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "Foot Soldier of Blood Spear Clan. Curse beast", "new": false, "orig_name": "Beast of Darkness", "img": "assets/img/036-beast-of-darkness.jpg"}, {"name": "Razor", "rank": "Foot Soldier", "seal": 1, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "Foot Soldier of Blood Spear Clan. Mercenary", "new": false, "orig_name": "Razor", "img": "assets/img/037-razor.jpg"}, {"name": "Prince Noctis", "rank": "Foot Soldier", "seal": 1, "kingdom": "Blood Spear Clan", "side": "Blood Spear Clan", "role": "Foot Soldier of Blood Spear Clan. Fallen prince", "new": false, "orig_name": "Prince Noctis", "img": "assets/img/038-prince-noctis.jpg"}, {"name": "Lucien Vale", "rank": "God", "seal": 8, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "God of Modern Kingdom. Top-hat gentleman god whose cane and cross charms bend luck and bullets", "new": true, "orig_file": "download__89.jpg", "orig_name": "Lucien Vale", "img": "assets/img/039-lucien-vale.jpg"}, {"name": "Drake the Bite", "rank": "King", "seal": 7, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "King of Modern Kingdom. Modern veteran", "new": false, "orig_name": "Captain Drake", "img": "assets/img/040-drake-the-bite.jpg"}, {"name": "Red Saber", "rank": "Queen", "seal": 7, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "Queen of Modern Kingdom. Future hunter", "new": false, "orig_name": "Red Saber", "img": "assets/img/041-red-saber.jpg"}, {"name": "Silas Vane", "rank": "General", "seal": 4, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "General of Modern Kingdom. Pale vampire-hunter general carrying a huge anti-monster rifle and chained coffin arsenal", "new": true, "orig_file": "Vampire_Hunter__YeJi_Shim.jpg", "orig_name": "Silas Vane", "img": "assets/img/042-silas-vane.jpg"}, {"name": "Sergeant Black", "rank": "Commander", "seal": 3, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "Commander of Modern Kingdom. Modern soldier", "new": false, "orig_name": "Sergeant Black", "img": "assets/img/043-sergeant-black.jpg"}, {"name": "Steam Knight Corvin", "rank": "Commander", "seal": 3, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "Commander of Modern Kingdom. Steam-powered beaked knight commander with sword and boiler armor", "new": true, "orig_file": "download__54.jpg", "orig_name": "Steam Knight Corvin", "img": "assets/img/044-steam-knight-corvin.jpg"}, {"name": "Tank Army", "rank": "Foot Soldier", "seal": 1, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "Foot Soldier of Modern Kingdom. Modern/Future machines", "new": false, "orig_name": "Tank Army", "img": "assets/img/045-tank-army.jpg"}, {"name": "Rifle Soldier", "rank": "Foot Soldier", "seal": 1, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "Foot Soldier of Modern Kingdom. Modern Kingdom", "new": false, "orig_name": "Rifle Soldier", "img": "assets/img/046-rifle-soldier.jpg"}, {"name": "Iron Legion Mech Trooper", "rank": "Foot Soldier", "seal": 1, "kingdom": "Modern Kingdom", "side": "Modern Kingdom", "role": "Foot Soldier of Modern Kingdom. Black-and-gold mech foot soldier with drone wings and an arm blade, built in ranks", "new": true, "orig_file": "download__88.jpg", "orig_name": "Iron Legion Mech Trooper", "img": "assets/img/047-iron-legion-mech-trooper.jpg"}, {"name": "Xorath the Moon-Eater", "rank": "God", "seal": 8, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "God of Shadow Court. Many-armed cosmic horror god whose burning cores can tear open the sky", "new": true, "orig_file": "download__82.jpg", "orig_name": "Xorath the Moon-Eater", "img": "assets/img/048-xorath-the-moon-eater.jpg"}, {"name": "Dark Bat", "rank": "King", "seal": 7, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "King of Shadow Court. Shadow king", "new": false, "orig_name": "Dark Bat", "img": "assets/img/049-dark-bat.jpg"}, {"name": "Morvana", "rank": "Queen", "seal": 7, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "Queen of Shadow Court. Soul Collector", "new": false, "orig_name": "Morvana", "img": "assets/img/050-morvana.jpg"}, {"name": "Ser Malach", "rank": "General", "seal": 5, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "General of Shadow Court. Shadow Black Knight", "new": false, "orig_name": "Ser Malach", "img": "assets/img/051-ser-malach.jpg"}, {"name": "Heolstor the Nightlord", "rank": "General", "seal": 5, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "General of Shadow Court. Blue-flame night general with twin greatswords who brings darkness that eats light", "new": true, "orig_file": "Heolstor_the_Nightlord.jpg", "orig_name": "Heolstor the Nightlord", "img": "assets/img/052-heolstor-the-nightlord.jpg"}, {"name": "Karg", "rank": "Commander", "seal": 3, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "Commander of Shadow Court. Shadow Court knight", "new": false, "orig_name": "Karg", "img": "assets/img/053-karg.jpg"}, {"name": "Cemon the Assassin", "rank": "Commander", "seal": 3, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "Commander of Shadow Court. Hooded red-eyed assassin commander with twin claw-blades and shadow steps", "new": true, "orig_file": "Cemon_Assassin.jpg", "orig_name": "Cemon the Assassin", "img": "assets/img/054-cemon-the-assassin.jpg"}, {"name": "Pale Scholar", "rank": "Foot Soldier", "seal": 1, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "Foot Soldier of Shadow Court. Shadow Court", "new": false, "orig_name": "Pale Scholar", "img": "assets/img/055-pale-scholar.jpg"}, {"name": "Maestro Vane", "rank": "Foot Soldier", "seal": 1, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "Foot Soldier of Shadow Court. Shadow Court", "new": false, "orig_name": "Maestro Vane", "img": "assets/img/056-maestro-vane.jpg"}, {"name": "Dark Horseman", "rank": "Foot Soldier", "seal": 1, "kingdom": "Shadow Court", "side": "Shadow Court", "role": "Foot Soldier of Shadow Court. Shadow Court", "new": false, "orig_name": "Dark Horseman", "img": "assets/img/057-dark-horseman.jpg"}, {"name": "Atlantean Guardians", "rank": "God", "seal": 8, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "God of Wild/Neutral. Throne Guardians", "new": false, "orig_name": "Atlantean Guardians", "img": "assets/img/058-atlantean-guardians.jpg"}, {"name": "Volthar", "rank": "King", "seal": 7, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "King of Wild/Neutral. Lightning Dragon", "new": false, "orig_name": "Volthar", "img": "assets/img/059-volthar.jpg"}, {"name": "Nyxar", "rank": "Queen", "seal": 7, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "Queen of Wild/Neutral. Blue Moon Dragon", "new": false, "orig_name": "Nyxar", "img": "assets/img/060-nyxar.jpg"}, {"name": "Aurion Drakemantle", "rank": "General", "seal": 5, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "General of Wild/Neutral. White-haired gold-and-black dragon general bonded to a golden dragon at his side", "new": true, "orig_file": "download__70.jpg", "orig_name": "Aurion Drakemantle", "img": "assets/img/061-aurion-drakemantle.jpg"}, {"name": "Frostmaw", "rank": "Commander", "seal": 3, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "Commander of Wild/Neutral. Ice Beast", "new": false, "orig_name": "Frostmaw", "img": "assets/img/062-frostmaw.jpg"}, {"name": "Nyxar the Blind Fang", "rank": "Commander", "seal": 3, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "Commander of Wild/Neutral. Blindfolded blue demon-elf commander who hunts by smell and tears with bloody claws", "new": true, "orig_file": "download__77.jpg", "orig_name": "Nyxar the Blind Fang", "img": "assets/img/063-nyxar-the-blind-fang.jpg"}, {"name": "Magmorth, Black Dragon", "rank": "Foot Soldier", "seal": 1, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "Foot Soldier of Wild/Neutral. Black magma dragon foot soldier with burning red eyes whose breath melts castle stone", "new": true, "orig_file": "download__84.jpg", "orig_name": "Magmorth, Black Dragon", "img": "assets/img/064-magmorth-black-dragon.jpg"}, {"name": "Aurexion, Celestial Griffin", "rank": "Foot Soldier", "seal": 1, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "Foot Soldier of Wild/Neutral. Many-winged golden griffin-dragon foot soldier that flies between stars and suns", "new": true, "orig_file": "download__85.jpg", "orig_name": "Aurexion, Celestial Griffin", "img": "assets/img/065-aurexion-celestial-griffin.jpg"}, {"name": "Phrynos OB-2", "rank": "Foot Soldier", "seal": 1, "kingdom": "Wild/Neutral", "side": "Wild/Neutral", "role": "Foot Soldier of Wild/Neutral. Many-cannon siege mech-foot soldier that levels fortresses with missile storms", "new": true, "orig_file": "download__62.jpg", "orig_name": "Phrynos OB-2", "img": "assets/img/066-phrynos-ob-2.jpg"}, {"name": "Green Warden", "rank": "God", "seal": 8, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "God of Future Iron Legion. Escaped god-copy", "new": false, "orig_name": "Green Warden", "img": "assets/img/067-green-warden.jpg"}, {"name": "Voss", "rank": "King", "seal": 7, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "King of Future Iron Legion. Future Empire", "new": false, "orig_name": "General Voss", "img": "assets/img/068-voss.jpg"}, {"name": "Vex", "rank": "Queen", "seal": 7, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "Queen of Future Iron Legion. Future psychic", "new": false, "orig_name": "Captain Vex", "img": "assets/img/069-vex.jpg"}, {"name": "Orin", "rank": "General", "seal": 5, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "General of Future Iron Legion. Knight+Future", "new": false, "orig_name": "Knight-Captain Orin", "img": "assets/img/070-orin.jpg"}, {"name": "Kurogane Zero", "rank": "General", "seal": 5, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "General of Future Iron Legion. Black mech samurai general carrying many blades with a cyan visor that tracks every move", "new": true, "orig_file": "download__72.jpg", "orig_name": "Kurogane Zero", "img": "assets/img/071-kurogane-zero.jpg"}, {"name": "Hark", "rank": "Commander", "seal": 3, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "Commander of Future Iron Legion. Future Legion", "new": false, "orig_name": "Colonel Hark", "img": "assets/img/072-hark.jpg"}, {"name": "Krieg", "rank": "Commander", "seal": 3, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "Commander of Future Iron Legion. Future officer", "new": false, "orig_name": "Colonel Krieg", "img": "assets/img/073-krieg.jpg"}, {"name": "Death Korps Army", "rank": "Foot Soldier", "seal": 1, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "Foot Soldier of Future Iron Legion. Future elite", "new": false, "orig_name": "Death Korps Army", "img": "assets/img/074-death-korps-army.jpg"}, {"name": "Police Armour Soldier", "rank": "Foot Soldier", "seal": 1, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "Foot Soldier of Future Iron Legion. Future Legion", "new": false, "orig_name": "Police Armour Soldier", "img": "assets/img/075-police-armour-soldier.jpg"}, {"name": "Shield Guard", "rank": "Foot Soldier", "seal": 1, "kingdom": "Future Iron Legion", "side": "Future Iron Legion", "role": "Foot Soldier of Future Iron Legion. Future elite", "new": false, "orig_name": "Shield Guard", "img": "assets/img/076-shield-guard.jpg"}, {"name": "Surtr", "rank": "God", "seal": 8, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "God of Fire/Destruction. Fire", "new": false, "orig_name": "Surtr", "img": "assets/img/077-surtr.jpg"}, {"name": "Ignivar the Burning Warlord", "rank": "King", "seal": 7, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "King of Fire/Destruction. Horned fire king in molten armor leading burning armies with a giant flame sword", "new": true, "orig_file": "download__81.jpg", "orig_name": "Ignivar the Burning Warlord", "img": "assets/img/078-ignivar-the-burning-warlord.jpg"}, {"name": "Pyrax", "rank": "Queen", "seal": 7, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "Queen of Fire/Destruction. Fire Eagle queen", "new": false, "orig_name": "Pyrax", "img": "assets/img/079-pyrax.jpg"}, {"name": "Ignar", "rank": "General", "seal": 5, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "General of Fire/Destruction. Fire Giant general", "new": false, "orig_name": "Ignar", "img": "assets/img/080-ignar.jpg"}, {"name": "Pyroseraph Malphas", "rank": "General", "seal": 5, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "General of Fire/Destruction. Fallen burning-winged general of destruction with a colossal flaming sword", "new": true, "orig_file": "download__67.jpg", "orig_name": "Pyroseraph Malphas", "img": "assets/img/081-pyroseraph-malphas.jpg"}, {"name": "Ember Shadowknight", "rank": "Commander", "seal": 3, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "Commander of Fire/Destruction. Elite shadowknight commander wreathed in embers with a flaming greatsword", "new": true, "orig_file": "Shadowknight.jpg", "orig_name": "Ember Shadowknight", "img": "assets/img/082-ember-shadowknight.jpg"}, {"name": "Ifrit", "rank": "Commander", "seal": 3, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "Commander of Fire/Destruction. Hell Blue Fire Demon", "new": false, "orig_name": "Ifrit", "img": "assets/img/083-ifrit.jpg"}, {"name": "Varghul the Ashmaw", "rank": "Foot Soldier", "seal": 1, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "Foot Soldier of Fire/Destruction. Colossal black demon foot soldier with red flame claws that crushes whole soldier lines", "new": true, "orig_file": "Demon_underworld_legend_of_the_cryptids.jpg", "orig_name": "Varghul the Ashmaw", "img": "assets/img/084-varghul-the-ashmaw.jpg"}, {"name": "Raziel Chainclaw", "rank": "Foot Soldier", "seal": 1, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "Foot Soldier of Fire/Destruction. Horned demon foot soldier with one giant red dragon claw and chain-breaking void flames", "new": true, "orig_file": "download__79.jpg", "orig_name": "Raziel Chainclaw", "img": "assets/img/085-raziel-chainclaw.jpg"}, {"name": "Kurogane", "rank": "Foot Soldier", "seal": 1, "kingdom": "Fire/Destruction", "side": "Fire/Destruction", "role": "Foot Soldier of Fire/Destruction. Black oni foot soldier in fur and dark armor, spear-master of Hell's vanguard", "new": true, "orig_file": "download__58.jpg", "orig_name": "Kurogane", "img": "assets/img/086-kurogane.jpg"}, {"name": "Asura Raijin", "rank": "God", "seal": 8, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "God of Eastern Dragon Clan. White-haired storm god wreathed in lightning and yin-yang seals", "new": true, "orig_file": "Asura.jpg", "orig_name": "Asura Raijin", "img": "assets/img/087-asura-raijin.jpg"}, {"name": "Bai Hu", "rank": "King", "seal": 7, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "King of Eastern Dragon Clan. Eastern Dragon Clan", "new": false, "orig_name": "Bai Hu", "img": "assets/img/088-bai-hu.jpg"}, {"name": "Lady Baihu Yan", "rank": "Queen", "seal": 7, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "Queen of Eastern Dragon Clan. Horned white-haired spear queen in red dragon robes who calls red spirit flames", "new": true, "orig_file": "download__73.jpg", "orig_name": "Lady Baihu Yan", "img": "assets/img/089-lady-baihu-yan.jpg"}, {"name": "Master Long", "rank": "General", "seal": 5, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "General of Eastern Dragon Clan. Eastern Dragon monk", "new": false, "orig_name": "Master Long", "img": "assets/img/090-master-long.jpg"}, {"name": "Kongo, Dragon-Tail Spearman", "rank": "General", "seal": 5, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "General of Eastern Dragon Clan. Dragon-tailed general whose lightning spear strikes faster than thunder", "new": true, "orig_file": "Dungeon___Fighter______KONGO.jpg", "orig_name": "Kongo, Dragon-Tail Spearman", "img": "assets/img/091-kongo-dragon-tail-spearman.jpg"}, {"name": "Shuten Tideborn", "rank": "Commander", "seal": 3, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "Commander of Eastern Dragon Clan. Red-oni samurai commander who commands chained tides and drowning waves", "new": true, "orig_file": "download__59.jpg", "orig_name": "Shuten Tideborn", "img": "assets/img/092-shuten-tideborn.jpg"}, {"name": "Ryujin Kaelith", "rank": "Commander", "seal": 3, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "Commander of Eastern Dragon Clan. Blue crystal-horned dragon commander with a scaled tail and ice-crystal power", "new": true, "orig_file": "download__69.jpg", "orig_name": "Ryujin Kaelith", "img": "assets/img/093-ryujin-kaelith.jpg"}, {"name": "Goro White-Tiger", "rank": "Foot Soldier", "seal": 1, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "Foot Soldier of Eastern Dragon Clan. Samurai war-machine foot soldier whose rotary cannon can erase a whole foot-soldier line", "new": true, "orig_file": "download__36.jpg", "orig_name": "Goro White-Tiger", "img": "assets/img/094-goro-white-tiger.jpg"}, {"name": "Voltfang Unit V-3", "rank": "Foot Soldier", "seal": 1, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "Foot Soldier of Eastern Dragon Clan. Yellow assault mech foot soldier with four glowing energy claws for fast close combat", "new": true, "orig_file": "download__78.jpg", "orig_name": "Voltfang Unit V-3", "img": "assets/img/095-voltfang-unit-v-3.jpg"}, {"name": "Renji the Blood Onmyoji", "rank": "Foot Soldier", "seal": 1, "kingdom": "Eastern Dragon Clan", "side": "Eastern Dragon Clan", "role": "Foot Soldier of Eastern Dragon Clan. Blood-marked onmyoji foot soldier who binds spirits with clawed hands and sun seals", "new": true, "orig_file": "Onmyoji.jpg", "orig_name": "Renji the Blood Onmyoji", "img": "assets/img/096-renji-the-blood-onmyoji.jpg"}, {"name": "Asmodeus", "rank": "God", "seal": 8, "kingdom": "Hell", "side": "Hell", "role": "God of Hell. Hell Demon", "new": false, "orig_name": "Asmodeus", "img": "assets/img/097-asmodeus.jpg"}, {"name": "Drakmor", "rank": "King", "seal": 7, "kingdom": "Hell", "side": "Hell", "role": "King of Hell. Hell Dragon Demon king", "new": false, "orig_name": "Drakmor", "img": "assets/img/098-drakmor.jpg"}, {"name": "Vexalith the Gravewing", "rank": "Queen", "seal": 7, "kingdom": "Hell", "side": "Hell", "role": "Queen of Hell. Undead blue-flame dragon queen whose breath freezes and rots armies", "new": true, "orig_file": "Undead_Deathwing.jpg", "orig_name": "Vexalith the Gravewing", "img": "assets/img/099-vexalith-the-gravewing.jpg"}, {"name": "Vexion of Chains and Storm", "rank": "General", "seal": 5, "kingdom": "Hell", "side": "Hell", "role": "General of Hell. Chain-wrapped storm general in black and gold whose lightning burns like hellfire", "new": true, "orig_file": "download__83.jpg", "orig_name": "Vexion of Chains and Storm", "img": "assets/img/100-vexion-of-chains-and-storm.jpg"}, {"name": "Bruk", "rank": "Commander", "seal": 3, "kingdom": "Hell", "side": "Hell", "role": "Commander of Hell. Future lab brute", "new": false, "orig_name": "Bruk", "img": "assets/img/101-bruk.jpg"}, {"name": "The Wall", "rank": "Commander", "seal": 3, "kingdom": "Hell", "side": "Hell", "role": "Commander of Hell. Future heavy gunner", "new": false, "orig_name": "The Wall", "img": "assets/img/102-the-wall.jpg"}, {"name": "Vorn Steelhide", "rank": "Foot Soldier", "seal": 1, "kingdom": "Hell", "side": "Hell", "role": "Foot Soldier of Hell. Bulky cyborg assault foot soldier; armored body built to break front lines", "new": true, "orig_file": "download__65.jpg", "orig_name": "Vorn Steelhide", "img": "assets/img/103-vorn-steelhide.jpg"}, {"name": "Unit Lumen-9", "rank": "Foot Soldier", "seal": 1, "kingdom": "Hell", "side": "Hell", "role": "Foot Soldier of Hell. Sleek white-and-black android foot soldier for scouting and infiltration", "new": true, "orig_file": "download__64.jpg", "orig_name": "Unit Lumen-9", "img": "assets/img/104-unit-lumen-9.jpg"}, {"name": "Obsidius the Faceless", "rank": "Foot Soldier", "seal": 1, "kingdom": "Hell", "side": "Hell", "role": "Foot Soldier of Hell. Faceless spiked black foot soldier with a broken halo who rules through fear and shadow armor", "new": true, "orig_file": "download__71.jpg", "orig_name": "Obsidius the Faceless", "img": "assets/img/105-obsidius-the-faceless.jpg"}, {"name": "Winged God", "rank": "God", "seal": 8, "kingdom": "Heaven", "side": "Heaven", "role": "God of Heaven. Heaven", "new": false, "orig_name": "Winged God", "img": "assets/img/106-winged-god.jpg"}, {"name": "Seraphiel", "rank": "King", "seal": 7, "kingdom": "Heaven", "side": "Heaven", "role": "King of Heaven. Heaven Archangel", "new": false, "orig_name": "Seraphiel", "img": "assets/img/107-seraphiel.jpg"}, {"name": "Seraphina Aurelle", "rank": "Queen", "seal": 7, "kingdom": "Heaven", "side": "Heaven", "role": "Queen of Heaven. Golden winged queen of Heaven with a holy spear and blade-wings that rain swords", "new": true, "orig_file": "download__76.jpg", "orig_name": "Seraphina Aurelle", "img": "assets/img/108-seraphina-aurelle.jpg"}, {"name": "Hesperus of the Evening Star", "rank": "General", "seal": 5, "kingdom": "Heaven", "side": "Heaven", "role": "General of Heaven. Star-general whose burning hand and spear bring first light against the dark", "new": true, "orig_file": "Hesperus__God_of_the_Evening_Star__Christopher_Cant_on_ArtStation_at_https___www_artstation.bin", "orig_name": "Hesperus of the Evening Star", "img": "assets/img/109-hesperus-of-the-evening-star.jpg"}, {"name": "Serathiel", "rank": "General", "seal": 5, "kingdom": "Heaven", "side": "Heaven", "role": "General of Heaven. Winged gold-armoured angel general who guards Heaven's gate with holy flame", "new": true, "orig_file": "download__87.jpg", "orig_name": "Serathiel", "img": "assets/img/110-serathiel.jpg"}, {"name": "The Arbiter", "rank": "Commander", "seal": 3, "kingdom": "Heaven", "side": "Heaven", "role": "Commander of Heaven. Horned gold-armored floating judge-commander who executes Heaven's verdicts", "new": true, "orig_file": "download__57.jpg", "orig_name": "The Arbiter", "img": "assets/img/111-the-arbiter.jpg"}, {"name": "Caelion Skybow", "rank": "Commander", "seal": 3, "kingdom": "Heaven", "side": "Heaven", "role": "Commander of Heaven. Winged archer commander whose arrows of light rain fire from the sky", "new": true, "orig_file": "download__51.jpg", "orig_name": "Caelion Skybow", "img": "assets/img/112-caelion-skybow.jpg"}, {"name": "Solkar of Many Suns", "rank": "Foot Soldier", "seal": 1, "kingdom": "Heaven", "side": "Heaven", "role": "Foot Soldier of Heaven. Horned sun foot soldier who holds burning orbs and can call a second sun over a battlefield", "new": true, "orig_file": "download__92.jpg", "orig_name": "Solkar of Many Suns", "img": "assets/img/113-solkar-of-many-suns.jpg"}, {"name": "Solen the Pale Sun", "rank": "Foot Soldier", "seal": 1, "kingdom": "Heaven", "side": "Heaven", "role": "Foot Soldier of Heaven. Pale sun-marked foot soldier whose judgement scales weigh a soul before his light strikes", "new": true, "orig_file": "download__91.jpg", "orig_name": "Solen the Pale Sun", "img": "assets/img/114-solen-the-pale-sun.jpg"}, {"name": "Kaizel Volt", "rank": "Foot Soldier", "seal": 1, "kingdom": "Heaven", "side": "Heaven", "role": "Foot Soldier of Heaven. White-haired mech foot soldier fighting with twin blue energy blades and lightning armor", "new": true, "orig_file": "by_Mansik_Yang.jpg", "orig_name": "Kaizel Volt", "img": "assets/img/115-kaizel-volt.jpg"}, {"name": "Ragnar", "rank": "God", "seal": 8, "kingdom": "War", "side": "War", "role": "God of War. War", "new": false, "orig_name": "Ragnar", "img": "assets/img/116-ragnar.jpg"}, {"name": "Pantheon", "rank": "King", "seal": 7, "kingdom": "War", "side": "War", "role": "King of War. War king", "new": false, "orig_name": "Pantheon", "img": "assets/img/117-pantheon.jpg"}, {"name": "Edda Vale", "rank": "Queen", "seal": 7, "kingdom": "War", "side": "War", "role": "Queen of War. Armored crossbow queen providing steady ranged fire", "new": true, "orig_file": "download__53.jpg", "orig_name": "Crossbowman Edda Vale", "img": "assets/img/118-edda-vale.jpg"}, {"name": "Ashura the Many-Sword", "rank": "General", "seal": 5, "kingdom": "War", "side": "War", "role": "General of War. Tattered red samurai general carrying a forest of stolen swords on his back", "new": true, "orig_file": "download__86.jpg", "orig_name": "Ashura the Many-Sword", "img": "assets/img/119-ashura-the-many-sword.jpg"}, {"name": "Ser Sinak", "rank": "General", "seal": 5, "kingdom": "War", "side": "War", "role": "General of War. Knight Judge", "new": false, "orig_name": "Ser Sinak", "img": "assets/img/120-ser-sinak.jpg"}, {"name": "Bastion the Shield", "rank": "Commander", "seal": 3, "kingdom": "War", "side": "War", "role": "Commander of War. Twin tower-shield commander with shoulder cannons who holds gates against giants", "new": true, "orig_file": "Bastion_Job_Art_-_Final_Fantasy_XIV__Evercold_Art_Gallery.jpg", "orig_name": "Bastion, Shield Captain", "img": "assets/img/121-bastion-the-shield.jpg"}, {"name": "Morvain the Tentacle Saint", "rank": "Commander", "seal": 3, "kingdom": "War", "side": "War", "role": "Commander of War. White-haired void commander whose living black robe grows tentacles and swallows light", "new": true, "orig_file": "download__75.jpg", "orig_name": "Morvain the Tentacle Saint", "img": "assets/img/122-morvain-the-tentacle-saint.jpg"}, {"name": "Brute Unit Ghor-60", "rank": "Foot Soldier", "seal": 1, "kingdom": "War", "side": "War", "role": "Foot Soldier of War. Mass-built stone-armored gunner foot soldier carrying twin heavy guns", "new": true, "orig_file": "download__60.jpg", "orig_name": "Brute Unit Ghor-60", "img": "assets/img/123-brute-unit-ghor-60.jpg"}, {"name": "Kestrel-61", "rank": "Foot Soldier", "seal": 1, "kingdom": "War", "side": "War", "role": "Foot Soldier of War. Cyborg archer foot soldier whose mechanical bow fires armor-piercing arrows", "new": true, "orig_file": "download__61.jpg", "orig_name": "Kestrel-61", "img": "assets/img/124-kestrel-61.jpg"}, {"name": "Rexen Skullmask", "rank": "Foot Soldier", "seal": 1, "kingdom": "War", "side": "War", "role": "Foot Soldier of War. Red-black cyborg foot soldier with a skull mask and a burning energy katana", "new": true, "orig_file": "download__74.jpg", "orig_name": "Rexen Skullmask", "img": "assets/img/125-rexen-skullmask.jpg"}, {"name": "Kharum the Starfall", "rank": "God", "seal": 8, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "God of Desert Tomb. Giant hooded tomb-god with ghost arms who calls meteors down on cities", "new": true, "orig_file": "download__66.jpg", "orig_name": "Kharum the Starfall King", "img": "assets/img/126-kharum-the-starfall.jpg"}, {"name": "Anubis", "rank": "King", "seal": 7, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "King of Desert Tomb. Desert Tomb king", "new": false, "orig_name": "Anubis", "img": "assets/img/127-anubis.jpg"}, {"name": "Scorpio Vane", "rank": "Queen", "seal": 7, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "Queen of Desert Tomb. Red-plumed scorpion queen fighting with bow, spear and poison arrows", "new": true, "orig_file": "download__52.jpg", "orig_name": "Scorpio Vane", "img": "assets/img/128-scorpio-vane.jpg"}, {"name": "Solmar the Sun-Marked", "rank": "General", "seal": 5, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "General of Desert Tomb. Sun-tattooed desert general in gold armor whose body burns with solar strength", "new": true, "orig_file": "download__68.jpg", "orig_name": "Solmar the Sun-Marked", "img": "assets/img/129-solmar-the-sun-marked.jpg"}, {"name": "Ser Cassian Dawnshield", "rank": "General", "seal": 5, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "General of Desert Tomb. Golden paladin general in blue cape; holy light strengthens his shield-wall", "new": true, "orig_file": "Paladins.jpg", "orig_name": "Ser Cassian Dawnshield", "img": "assets/img/130-ser-cassian-dawnshield.jpg"}, {"name": "Vhalor Aegisborn", "rank": "Commander", "seal": 3, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "Commander of Desert Tomb. Golden shield-commander with a glowing core, Kaelen's unbreakable wall", "new": true, "orig_file": "download__56.jpg", "orig_name": "Vhalor Aegisborn", "img": "assets/img/131-vhalor-aegisborn.jpg"}, {"name": "Koi", "rank": "Commander", "seal": 3, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "Commander of Desert Tomb. Eastern Fish Samurai", "new": false, "orig_name": "Koi", "img": "assets/img/132-koi.jpg"}, {"name": "Emile", "rank": "Foot Soldier", "seal": 1, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "Foot Soldier of Desert Tomb. Future skull soldier", "new": false, "orig_name": "Emile", "img": "assets/img/133-emile.jpg"}, {"name": "Unit K-9 'Anvil'", "rank": "Foot Soldier", "seal": 1, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "Foot Soldier of Desert Tomb. Heavy grey mech foot soldier built to hold streets with one huge blade", "new": true, "orig_file": "Dear_Santa.jpg", "orig_name": "Unit K-9 'Anvil'", "img": "assets/img/134-unit-k-9-anvil.jpg"}, {"name": "Fenrir Ironwolf", "rank": "Foot Soldier", "seal": 1, "kingdom": "Desert Tomb", "side": "Desert Tomb", "role": "Foot Soldier of Desert Tomb. Giant black wolf-mech foot soldier with a siege rifle, towering over men", "new": true, "orig_file": "download__63.jpg", "orig_name": "Fenrir Ironwolf", "img": "assets/img/135-fenrir-ironwolf.jpg"}];
-const $=id=>document.getElementById(id);
-const kingdoms=[...new Set(DATA.map(c=>c.kingdom))], ranks=[...new Set(DATA.map(c=>c.rank))];
-$('mq').textContent=(kingdoms.join(' ✦ ')+' ✦ ').repeat(2);
-kingdoms.forEach(k=>{fk.innerHTML+=`<option>${k}</option>`;kgrid.innerHTML+=`<div class="kcard" onclick="fk.value='${k}';render();location.hash='characters'"><h3>${k}</h3><p>${DATA.filter(c=>c.kingdom==k).length} warriors</p></div>`});
-ranks.forEach(r=>fr.innerHTML+=`<option>${r}</option>`);
-const gods=DATA.filter(c=>c.rank=='God');
-ring.innerHTML=gods.map((c,i)=>`<figure style="transform:rotateY(${i*360/gods.length}deg) translateZ(${Math.max(360,gods.length*40)}px)" onclick="openM(${DATA.indexOf(c)})"><img loading="lazy" decoding="async" alt="${c.name}" src="${c.img}"><figcaption>${c.name}</figcaption></figure>`).join('');
-function render(){const qv=q.value.toLowerCase();const list=DATA.filter(c=>(!qv||c.name.toLowerCase().includes(qv))&&(!fk.value||c.kingdom==fk.value)&&(!fr.value||c.rank==fr.value));
-count.textContent=list.length+' warriors shown';
-grid.innerHTML=list.map(c=>`<article class="card" onclick="openM(${DATA.indexOf(c)})"><span class="badge">${c.rank}</span><img loading="lazy" decoding="async" width="600" height="750" alt="${c.name}" src="${c.img}"><div><h3>${c.name}</h3><p>${c.kingdom} · Seal ${c.seal}</p></div></article>`).join('')}
-function openM(i){const c=DATA[i];mi.src=c.img;mi.alt=c.name;mn.textContent=c.name;mm.textContent=c.rank+' · '+c.kingdom+' · Seal '+c.seal;mr.textContent=c.role;modal.classList.add('open');document.body.style.overflow='hidden'}
-function closeM(){modal.classList.remove('open');document.body.style.overflow=''}
-modal.onclick=e=>{if(e.target==modal)closeM()};addEventListener('keydown',e=>{if(e.key=='Escape')closeM()});
-let qt;q.oninput=()=>{clearTimeout(qt);qt=setTimeout(render,120)};[fk,fr].forEach(e=>e.onchange=render);
-pk.innerHTML=['Blue','Red','Purple','Blue Fire','RCT Healing','Void Attacks','Teleportation','Light Attacks','Dragon State','Black Hole','Sword Master','Fire Control','Wand Attacks','Void Domain','Super Strength'].map(x=>`<span class="chip">${x}</span>`).join('');
-pv.innerHTML=['Gate of Babylon','Purple','Blue','Red','Golden Fire','White Fire','Black Fire','Sun Attack','Black Hole','Void Attacks','Wand Attacks','Blood Bending','Fire Control','Doom Gate 9'].map(x=>`<span class="chip">${x}</span>`).join('');
-function bindTilt(){if(!matchMedia('(pointer:fine)').matches)return;document.querySelectorAll('.tilt').forEach(el=>{let raf=0;el.onpointermove=e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=el.getBoundingClientRect();el.style.transform=`perspective(1000px) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*6}deg)`})};el.onpointerleave=()=>{el.style.transform=''}})}
-render();bindTilt();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
-e.target.querySelectorAll('[data-n]').forEach(b=>{let n=+b.dataset.n,i=0;let t=setInterval(()=>{i+=Math.ceil(n/40);if(i>=n){i=n;clearInterval(t)}b.textContent=i},30)})}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-</script>
-<!--V3START--><style>
-#loader{position:fixed;inset:0;z-index:200;background:#07030d;display:grid;place-items:center;text-align:center;transition:opacity .35s,visibility .35s}
-#loader.done{opacity:0;visibility:hidden}
-#loader h2{font-size:clamp(38px,8vw,84px);letter-spacing:.08em}
-#loader .bar{width:min(420px,80vw);height:5px;background:#ffffff22;margin:22px auto;overflow:hidden}
-#loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold),var(--pur));animation:load .7s ease forwards}
-@keyframes load{to{width:100%}}
-nav{transition:.35s}nav.scrolled{background:#07030dee;border-bottom:1px solid #f5c54244;padding-block:11px;box-shadow:0 12px 40px #000a}
-nav a.active{color:var(--gold);text-shadow:0 0 18px var(--gold)}
-#navprog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold));transform:scaleX(0);transform-origin:0 50%}
-.divider{height:1px;max-width:1200px;margin:0 auto;background:linear-gradient(90deg,transparent,#f5c54255,transparent)}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-#topbtn{position:fixed;right:22px;bottom:22px;z-index:90;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:#140826ee;color:var(--gold);font-size:24px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
-#topbtn.show{opacity:1;pointer-events:auto}
-.meter{margin:18px 0}.meter label{display:flex;justify-content:space-between;color:#e7ddff;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.meter .track{height:10px;background:#ffffff1c;margin-top:7px;overflow:hidden}.meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.timeline{display:grid;grid-template-columns:1fr 1fr;gap:28px}.tl{border-left:2px solid #f5c54266;padding-left:24px}
-.tl article{position:relative;padding:0 0 28px}.tl article:before{content:"";position:absolute;left:-33px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
-.tl h3{color:var(--gold);margin-bottom:6px}.tl p{color:#cbbde8;line-height:1.6}
-.reader{border:1px solid #f5c54255;background:linear-gradient(160deg,#1d0a30,#09040f);padding:34px}
-.reader blockquote{font-size:clamp(20px,3vw,32px);line-height:1.55;font-family:Georgia,serif;margin:22px 0}
-.tabs button,.reader button{padding:11px 18px;margin:4px;border:1px solid var(--gold);background:transparent;color:#fff;cursor:pointer}
-.tabs button.on{background:var(--gold);color:#000;font-weight:800}
-@media(max-width:800px){.timeline{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.ring{animation:none}.reveal{opacity:1;transform:none}}
-</style>
-<div id="loader"><div><div class="kicker">ENTERING</div><h2>ASHEN ✦ VEXION</h2><div class="bar"><i></i></div><p>136 warriors loading…</p></div></div>
-<script>
-// Loader fallback: hide after 2.5s no matter what (slow/missing images or later JS errors must never trap the page).
-(function(){var l=document.getElementById('loader');if(!l)return;var hide=function(){l.classList.add('done');setTimeout(function(){l.style.display='none'},400)};setTimeout(hide,900);addEventListener('load',function(){setTimeout(hide,150)});l.addEventListener('click',hide);})();
-</script>
-<button id="topbtn" aria-label="Back to top">↑</button>
-<script>
-const navEl=document.querySelector('nav');navEl.insertAdjacentHTML('beforeend','<i id="navprog"></i>');
-document.querySelectorAll('section').forEach(sec=>sec.insertAdjacentHTML('beforebegin','<div class="divider"></div>'));
-// chapter reader + timeline before sell
-const sellSec=document.getElementById('sell');
-sellSec.insertAdjacentHTML('beforebegin',`<section id="reader" class="reveal"><h2 class="sec">Chapter <span>teaser</span></h2><p class="sub">Two separate worlds. Pick a door.</p><div class="reader"><div class="tabs"><button class="on" data-r="0">Kaelen — Book 1</button><button data-r="1">Vexion — New World</button></div><blockquote id="quote"></blockquote><p id="qmeta" class="sub"></p><button id="prevq">← Prev</button><button id="nextq">Next →</button></div></section>
-<section id="timeline" class="reveal"><h2 class="sec">Two <span>timelines</span></h2><p class="sub">Not connected. Each MC rises in his own world.</p><div class="timeline">
-<div class="tl"><article><h3>Kaelen — Birth & Home</h3><p>Ashford, mother Elira, father Dain, first master Tomas Red.</p></article><article><h3>Seals & Purple</h3><p>Blue, Red and Purple unlock. Aurelion, Golden Dragon God, becomes his friend.</p></article><article><h3>Ashen Throne</h3><p>Kingdom wars end at a door that should never open.</p></article></div>
-<div class="tl"><article><h3>Vexion — Baby of Chains</h3><p>Golden hair, Chainfall, master Orvane, Morvana watching.</p></article><article><h3>Gates of Aura</h3><p>Nine gates. Forcing them tears the body. Gate 9 is Doom — Vexion only.</p></article><article><h3>Doom Throne</h3><p>Gate of Babylon rains. Battles, blood, aura, doom.</p></article></div></div></section>`);
-const teasers=[
-["“The boy had no Seal. That was why every god in the sky turned to look at him.”","Kaelen Ash · Seals · Aurelion his friend"],
-["“Purple is not a colour. Purple is the place where things stop existing.”","Kaelen · Blue + Red · Void Domain"],
-["“The baby was born with golden hair, and the chains in the room began to sing.”","Vexion · New World · Gates of Aura"],
-["“Open the ninth gate, and the world learns the word doom.”","Vexion · Gate of Babylon · Morvana"]];
-let qi=0;const showQ=()=>{quote.textContent=teasers[qi][0];qmeta.textContent=teasers[qi][1];document.querySelectorAll('[data-r]').forEach((b,i)=>b.classList.toggle('on',Math.floor(qi/2)==i))};
-showQ();nextq.onclick=()=>{qi=(qi+1)%4;showQ()};prevq.onclick=()=>{qi=(qi+3)%4;showQ()};
-document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{qi=+b.dataset.r*2;showQ()});
-// power meters
-const meters={pk:[['Purple',96],['Void Domain',98],['Dragon State',90],['Black Hole',100]],pv:[['Gate of Babylon',98],['Doom Gate',100],['Sun Attack',94],['Blood Bending',88]]};
-for(const id in meters)document.getElementById(id).insertAdjacentHTML('afterend',meters[id].map(m=>`<div class="meter"><label><span>${m[0]}</span><b>${m[1]}%</b></label><div class="track"><div class="fill" data-w="${m[1]}"></div></div></div>`).join(''));
-// stagger reveal + meters
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io2.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal,.power').forEach(el=>io2.observe(el));
-// nav + progress
-const links=[...document.querySelectorAll('nav a')];
-let ticking=false;
-addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;const h=document.documentElement.scrollHeight-innerHeight,y=scrollY,p=h>0?y/h:0;progress.style.transform=`scaleX(${p})`;navprog.style.transform=`scaleX(${p})`;navEl.classList.toggle('scrolled',y>40);topbtn.classList.toggle('show',y>700)})},{passive:true});
-// active nav link via observer, not per-scroll layout reads
-const secIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-links.forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));if(sec)secIO.observe(sec)});
-topbtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-</script><!--V3END-->
-
-<style id="v5">
-/* UX polish */
-.controls{position:sticky;top:64px;z-index:40;background:rgba(10,4,20,.96);border:1px solid #ffffff1c;border-radius:16px;padding:12px}
-.controls input{flex:1 1 200px}.controls select{flex:1 1 160px}
-input,select{min-height:48px}input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.btn{min-height:50px}
-section{padding:clamp(56px,8vw,90px) 5vw}
-.sub{color:#d9cdf3;font-size:17px}
-.stat,.power,.reader{border-radius:16px}.sell a{border-radius:16px}
-#topbtn{width:48px;height:48px}
-/* Lightweight 3D image panel: one image, CSS only, gentle tilt on fine pointers */
-#throne3d{max-width:1400px;margin:auto}
-.throne-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center}
-.throne-frame{position:relative;justify-self:center;width:min(430px,86vw)}
-.throne-frame:before{content:"";position:absolute;inset:-26px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,#f5c54288 82%,transparent 94%);animation:halo 16s linear infinite}
-@keyframes halo{to{transform:rotate(360deg)}}
-.throne-img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border:2px solid #f5c54288;border-radius:215px 215px 18px 18px;box-shadow:0 34px 80px #000c;animation:floaty 7s ease-in-out infinite alternate}
-@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-10px)}}
-.throne-copy h2{font-size:clamp(40px,6vw,76px);line-height:.95;text-transform:uppercase;margin:10px 0 16px}
-.throne-copy p{color:#d9cdf3;font-size:17px;max-width:560px}
-.throne-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.throne-tags span{border:1px solid #a855f788;border-radius:999px;padding:8px 14px;font-size:13px;letter-spacing:.08em}
-@media(max-width:800px){.throne-grid{grid-template-columns:1fr}.throne-copy{text-align:center}.throne-copy p{margin:auto}.throne-tags{justify-content:center}.controls{top:56px}}
-@media(prefers-reduced-motion:reduce){.throne-img,.throne-frame:before{animation:none}}
-</style>
-<section id="throne3d" aria-label="The Ashen Throne"><div class="throne-grid">
-<div class="throne-frame tilt"><img class="throne-img" src="assets/img/001-aurelion.jpg" alt="Aurelion, Golden Dragon God" decoding="async"></div>
-<div class="throne-copy"><div class="kicker">THE EMPTY SEAT</div><h2>Ashen Throne</h2>
-<p>Gold for Vexion's Doom Gate. Purple flame for Kaelen. Two separate worlds, one seat nobody can hold — and Aurelion, the Golden Dragon God, watching both.</p>
-<div class="throne-tags"><span>KAELEN · SEALS</span><span>VEXION · GATES OF AURA</span><span>14 KINGDOMS</span></div>
-</div></div></section>
-<script id="v5-js">
-(()=>{const worlds=document.getElementById('worlds'),throne=document.getElementById('throne3d');
-if(worlds&&throne)worlds.before(throne);
-if(window.bindTilt)bindTilt();
-// god ring only spins while it is on screen
-const ring=document.getElementById('ring');
-if(ring&&'IntersectionObserver'in window){new IntersectionObserver(es=>es.forEach(e=>ring.classList.toggle('paused',!e.isIntersecting)),{threshold:.05}).observe(ring)}
-})();
-</script>
-</body></html>
-<style id="v6-design-fix">
-/* V6 design audit fixes — layout, spacing, overlap, contrast, phone */
-html{scroll-padding-top:84px}body{font-size:16px;-webkit-font-smoothing:antialiased}
-nav{min-height:64px;gap:18px}nav b{flex:0 0 auto}nav>div{display:flex;align-items:center;min-width:0}
-.hero{min-height:min(100svh,980px);padding:128px 5vw 76px}.hero>div{max-width:1100px;width:100%}
-.kicker{letter-spacing:.32em;line-height:1.7;text-wrap:balance}
-h1{font-size:clamp(58px,13vw,176px);margin-top:14px}
-.hero p{max-width:700px;text-wrap:balance}
-.btn{min-width:190px;text-align:center;margin:6px}
-.marquee div{padding-right:2em}
-section{width:100%;padding:clamp(58px,7vw,88px) 5vw}
-section+section{padding-top:clamp(34px,5vw,58px)}
-h2.sec{letter-spacing:.01em;text-wrap:balance}.sub{max-width:760px}
-.world{min-height:500px}.world div{left:0;right:0;padding:30px;background:linear-gradient(transparent,rgba(0,0,0,.72) 38%)}
-.world h3{font-size:clamp(38px,4.5vw,54px);line-height:1.02;margin:8px 0}.world p{max-width:520px;color:#f1eaff}
-.tag{display:block;line-height:1.6}
-.stats{align-items:stretch}.stat{border-radius:16px;display:grid;place-content:center;min-height:150px;padding:26px 16px}
-.stat b{line-height:1}.stat span{line-height:1.5}
-.ringwrap{padding:28px 0 8px;margin-inline:-2vw}
-.ring{height:400px}.ring figure{box-shadow:0 24px 60px #000a}
-.ring figcaption{padding:34px 14px 14px;line-height:1.25;text-align:center}
-.kgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
-.kcard{min-height:112px;display:flex;flex-direction:column;justify-content:center}
-.kcard h3{line-height:1.25;text-wrap:balance}.kcard p{color:#d9cdf3;margin-top:6px}
-.controls{align-items:stretch}.controls>*{min-width:0}
-.grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
-.card{display:flex;flex-direction:column;height:100%}
-.card>div{flex:1}.card h3{line-height:1.25;text-wrap:balance}.card p{line-height:1.5;color:#d9cdf3}
-.badge{max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;box-shadow:0 6px 18px #0008}
-.powers{align-items:start}.power{padding:clamp(24px,3vw,36px)}
-.power h3{line-height:1.1}.chip{line-height:1.3}
-.meter label{gap:12px}.meter .track{border-radius:999px}.meter .fill{border-radius:999px}
-.reader{padding:clamp(24px,4vw,38px)}.reader blockquote{text-wrap:balance}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button,.reader button{border-radius:999px;min-height:46px;margin:0}
-.reader>button{margin-top:8px;margin-right:8px}
-.timeline{gap:clamp(24px,4vw,44px)}.tl article:last-child{padding-bottom:4px}
-.sell{align-items:stretch}.sell a{display:flex;flex-direction:column;gap:8px;min-height:190px}
-.sell h3{line-height:1.25}.sell b{line-height:1;margin-top:auto}.sell p{color:#d9cdf3}
-.throne-frame{margin:28px auto}.throne-copy h2{text-wrap:balance}
-footer{line-height:1.9}
-.modalbox{border-radius:18px}.modalbox>div{padding:clamp(24px,4vw,38px)}
-.modalbox h2{line-height:1.12;padding-right:42px;text-wrap:balance}
-#mm{color:var(--gold);font-weight:700;margin:12px 0}#mr{color:#e7ddff}
-.close{position:sticky;top:0;width:44px;height:44px;line-height:1}
-#topbtn{right:18px;bottom:18px}
-@media(max-width:800px){
- html{scroll-padding-top:72px}nav{min-height:58px;padding:9px 4vw}nav a{padding:10px 0}
- .hero{min-height:auto;padding:116px 6vw 64px}h1{font-size:clamp(54px,17vw,92px)}
- .kicker{letter-spacing:.22em;font-size:11px}.hero p{font-size:16px}
- .btn{display:block;width:min(100%,340px);margin:10px auto}
- section{padding:52px 5vw}section+section{padding-top:36px}
- .world{min-height:420px}.world div{padding:24px}
- .stats{gap:12px}.stat{min-height:128px;padding:22px 10px}.stat b{font-size:42px}
- .ring{height:318px}.ring figure{width:164px;height:272px;margin-left:-82px}
- .kgrid{grid-template-columns:1fr 1fr;gap:10px}.kcard{min-height:104px;padding:18px}
- .controls{top:62px;padding:10px}.controls input,.controls select{flex:1 1 100%}
- .grid{grid-template-columns:1fr 1fr;gap:12px}.card>div{padding:13px}.card h3{font-size:16px}
- .badge{top:9px;left:9px;font-size:10px;padding:4px 8px}
- .modalbox{max-height:94svh;overflow:auto}.modalbox img{height:42svh;max-height:42svh}
- .throne-frame{width:min(340px,82vw)}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* marquee */
+const words=['136 Warriors','14 Kingdoms','14 Gods','Kaelen Ash','Vexion','Aurelion','Morvana','Gate of Babylon','Void Domain','Doom Gate','Dark Tone 16+'];
+$('#mq').innerHTML=(words.concat(words)).map(w=>`<span>${w} <i>✦</i></span>`).join('');
+/* showcase strip */
+const show=['Aurelion','Morvana','Winged God','Asmodeus'].map(n=>DATA.find(d=>d.name===n)).filter(Boolean);
+$('#strip').innerHTML=show.map(d=>`<figure><img loading="lazy" decoding="async" src="${d.img}" alt="${esc(d.name)}"><figcaption><span>${esc(d.rank)} · ${esc(d.kingdom)}</span><b>${esc(d.name)}</b></figcaption></figure>`).join('');
+/* god ring */
+const gods=DATA.filter(d=>d.rank==='God');
+$('#ring').innerHTML=gods.map((d,i)=>`<figure data-name="${esc(d.name)}" style="transform:rotateY(${i*(360/gods.length)}deg) translateZ(520px)"><img loading="lazy" decoding="async" src="${d.img}" alt="${esc(d.name)}"><figcaption>${esc(d.name).toUpperCase()}</figcaption></figure>`).join('');
+/* kingdoms */
+const kingdoms=[...new Set(DATA.map(d=>d.kingdom))];
+$('#kgrid').innerHTML=kingdoms.map(k=>{const god=DATA.find(d=>d.kingdom===k&&d.rank==='God')||DATA.find(d=>d.kingdom===k);const n=DATA.filter(d=>d.kingdom===k).length;
+return `<button class="kcard" data-k="${esc(k)}"><img loading="lazy" decoding="async" src="${god.img}" alt="${esc(k)}"><span class="in"><span>${n} WARRIORS · GOD: ${esc(god.name).toUpperCase()}</span><b>${esc(k)}</b></span></button>`}).join('');
+/* filters + grid */
+const ranks=[...new Set(DATA.map(d=>d.rank))];
+$('#fk').innerHTML='<option value="">All Kingdoms</option>'+kingdoms.map(k=>`<option>${esc(k)}</option>`).join('');
+$('#fr').innerHTML='<option value="">All Ranks</option>'+ranks.map(r=>`<option>${esc(r)}</option>`).join('');
+function label(d){return d.name==='Seraphina Aurelle'?'Prince':d.rank}
+function render(){
+ const q=$('#q').value.trim().toLowerCase(),k=$('#fk').value,r=$('#fr').value;
+ const list=DATA.filter(d=>(!q||d.name.toLowerCase().includes(q))&&(!k||d.kingdom===k)&&(!r||d.rank===r));
+ $('#count').textContent=list.length+' / 136 WARRIORS SHOWN';
+ $('#grid').innerHTML=list.map(d=>`<button class="card" data-name="${esc(d.name)}"><span class="ph"><img loading="lazy" decoding="async" width="400" height="500" src="${d.img}" alt="${esc(d.name)}"><span class="rank">${esc(label(d))}</span></span><span class="in"><h3>${esc(d.name)}</h3><p>${esc(d.kingdom)}</p></span></button>`).join('')||'<p class="sub">No warrior found. Try another name.</p>';
 }
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.kgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}h2.sec{font-size:36px}}
-@media(prefers-reduced-motion:reduce){.marquee div,.ring{animation:none}}
-</style>
-
+let deb;$('#q').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(render,120)});
+$('#fk').addEventListener('change',render);$('#fr').addEventListener('change',render);render();
+$('#kgrid').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(!c)return;$('#fk').value=c.dataset.k;render();document.querySelector('#warriors').scrollIntoView({behavior:'smooth'})});
+/* modal */
+function openCard(name){const d=DATA.find(x=>x.name===name);if(!d)return;
+ $('#mi').src=d.img;$('#mi').alt=d.name;$('#mn').textContent=d.name;
+ $('#mtag').textContent=(label(d)+' · '+d.kingdom).toUpperCase();
+ $('#mr').textContent=d.name==='Seraphina Aurelle'?'Prince of Heaven. Golden winged prince with a holy spear and blade-wings that rain swords.':d.role;
+ $('#mm').textContent='SEAL '+d.seal+' · '+String(d.side||d.kingdom).toUpperCase();
+ $('#modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeCard(){$('#modal').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-name]');if(c)openCard(c.dataset.name)});
+$('#close').addEventListener('click',closeCard);
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeCard()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+/* reader */
+const QUOTES={kaelen:[
+['“Do you enjoy it?” — the question that follows Kaelen into every battle.','Book 1 · Prologue'],
+['Seraphine hunted the Seal-less boy. Then she saw him protect the people who feared him.','Book 1 · Seraphine'],
+['Aurelion opened one golden eye. “Little brother. They are coming for your feelings.”','Book 1 · Chapter 9'],
+['The throne door opened by itself. Something older than gods woke up inside.','Book 1 · Chapter 20']],
+vexion:[
+['The baby was born with golden hair, and the chains in Chainfall moved toward him.','Vexion · Chapter 1'],
+['Master Orvane smiled through blood. “Gate nine is yours. Do not think. Kill.”','Vexion · Chapter 24'],
+['Morvana collected a thousand souls. She kept only one name in her heart: Vexion.','Vexion · Morvana'],
+['Nine gates. Eight for gods and kings. The ninth — the Doom Gate — for him alone.','Vexion · Gates of Aura']]};
+let world='kaelen',qi=0;
+function quote(){$('#quote').textContent=QUOTES[world][qi][0];$('#qmeta').textContent=QUOTES[world][qi][1]}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');world=t.dataset.w;qi=0;quote()}));
+$('#nextq').addEventListener('click',()=>{qi=(qi+1)%QUOTES[world].length;quote()});
+$('#prevq').addEventListener('click',()=>{qi=(qi-1+QUOTES[world].length)%QUOTES[world].length;quote()});
+quote();
+/* reveal + counters + meters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('[data-n]').forEach(el=>{const end=+el.dataset.n;let cur=0;const step=Math.max(1,Math.round(end/40));const t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t)}el.textContent=cur},28)});
+ e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+ io.unobserve(e.target)}),{threshold:.14});
+$$('.reveal,.hero').forEach(el=>io.observe(el));
+/* progress + top + nav */
+let tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{
+ const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ $('#progress').style.transform='scaleX('+p+')';
+ $('#topbtn').style.display=h.scrollTop>700?'block':'none';tick=false})},{passive:true});
+$('#topbtn').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.navlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+['worlds','gods','kingdoms','warriors','powers','story','sell'].forEach(id=>{const el=document.getElementById(id);if(el)navIO.observe(el)});
+/* gentle collage tilt, fine pointers only */
+if(matchMedia('(pointer:fine)').matches){const c=$('#collage');let raf;
+ addEventListener('pointermove',e=>{if(scrollY>innerHeight)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+  const x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*-6;
+  c.style.transform=`perspective(1100px) rotateY(${-7+x}deg) rotateX(${2+y}deg)`})},{passive:true})}
+</script></body></html>
