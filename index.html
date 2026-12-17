@@ -5,7 +5,7 @@
 <style>
 :root{--bg:#07050d;--bg2:#0d0818;--panel:#120b22;--panel2:#180e2e;--ink:#f5efff;--mut:#cbbde8;--dim:#9a88c2;--gold:#f5c451;--gold2:#ffdf8a;--purple:#a855f7;--violet:#7c3aed;--red:#ff2e4d;--cyan:#37e6ff;--line:rgba(245,196,81,.28);--line2:rgba(168,85,247,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}section[id],header[id]{scroll-margin-top:70px}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 85% -5%,rgba(124,58,237,.28),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(255,46,77,.14),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(245,196,81,.12),transparent 60%)}
 img{display:block;max-width:100%}
@@ -95,7 +95,7 @@ h2 .g{color:var(--gold)}h2 .p{color:var(--purple)}h2 .r{color:var(--red)}
 .controls input:focus,.controls select:focus{border-color:var(--gold)}
 #count{color:var(--gold);font-weight:900;letter-spacing:.14em;font-size:12px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
-.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(168,85,247,.25);overflow:hidden;cursor:pointer;text-align:left;color:#fff;padding:0;font:inherit;transition:.3s;content-visibility:auto;contain-intrinsic-size:360px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(168,85,247,.25);overflow:hidden;cursor:pointer;text-align:left;color:#fff;padding:0;font:inherit;transition:.3s}
 .card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 22px 44px rgba(0,0,0,.5),0 0 0 1px rgba(245,196,81,.25)}
 .card .ph{overflow:hidden;position:relative}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;transition:.55s}
@@ -145,7 +145,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 44px;position:relative;z-
 .mbox p{color:var(--mut);font-size:17px}
 #close{position:absolute;top:12px;right:12px;width:46px;height:46px;border:1px solid var(--gold);background:rgba(0,0,0,.7);color:#fff;font-size:22px;cursor:pointer;z-index:2}
 #topbtn{position:fixed;right:18px;bottom:18px;z-index:140;width:52px;height:52px;border:1px solid var(--gold);background:#140c26;color:var(--gold);font-size:20px;cursor:pointer;display:none}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:1;transform:none;transition:none}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:900px){.hero-grid,.worlds,.powers,.timelines{grid-template-columns:1fr}.collage{transform:none;max-width:520px}.strip{grid-template-columns:1fr 1fr}.strip figure{height:260px}.world{min-height:520px}.controls{grid-template-columns:1fr;top:66px}.mbox{grid-template-columns:1fr}.mbox img{min-height:0;max-height:44svh}.navlinks a{padding:9px 8px}}
 @media(max-width:540px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:16px}.strip{grid-template-columns:1fr}.hero{padding-top:104px}.stats{gap:20px}.stat b{font-size:34px}}
@@ -343,7 +343,7 @@ quote();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
  e.target.querySelectorAll('[data-n]').forEach(el=>{const end=+el.dataset.n;let cur=0;const step=Math.max(1,Math.round(end/40));const t=setInterval(()=>{cur+=step;if(cur>=end){cur=end;clearInterval(t)}el.textContent=cur},28)});
  e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
- io.unobserve(e.target)}),{threshold:.14});
+ io.unobserve(e.target)}),{threshold:0,rootMargin:'0px 0px -5% 0px'});
 $$('.reveal,.hero').forEach(el=>io.observe(el));
 /* progress + top + nav */
 let tick=false;
@@ -351,7 +351,7 @@ addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()
  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
  $('#progress').style.transform='scaleX('+p+')';
  $('#topbtn').style.display=h.scrollTop>700?'block':'none';tick=false})},{passive:true});
-$('#topbtn').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+$('#topbtn').addEventListener('click',()=>scrollTo({top:0,behavior:'auto'}));
 const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.navlinks a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
 ['worlds','gods','kingdoms','warriors','powers','story','sell'].forEach(id=>{const el=document.getElementById(id);if(el)navIO.observe(el)});
 /* gentle collage tilt, fine pointers only */
