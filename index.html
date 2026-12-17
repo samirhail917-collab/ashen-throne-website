@@ -128,4 +128,83 @@ const cv=embers,ctx=cv.getContext('2d');let W,H,ps=[];
 function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;ps=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.5,s:Math.random()*1.4+.3,o:Math.random()}))}
 size();onresize=size;
 (function loop(){ctx.clearRect(0,0,W,H);ps.forEach(p=>{p.y-=p.s;p.x+=Math.sin(p.y*.02);if(p.y<0){p.y=H;p.x=Math.random()*W}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(255,${120+Math.random()*80|0},40,${p.o})`;ctx.shadowBlur=12;ctx.shadowColor='#ff6a00';ctx.fill()});requestAnimationFrame(loop)})();
-</script></body></html>
+</script>
+<!--V3START--><style>
+html{scroll-snap-type:y proximity;scroll-padding-top:84px}
+.hero,#worlds{scroll-snap-align:start}
+#loader{position:fixed;inset:0;z-index:200;background:#07030d;display:grid;place-items:center;text-align:center;transition:opacity .7s,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader h2{font-size:clamp(38px,8vw,84px);letter-spacing:.08em}
+#loader .bar{width:min(420px,80vw);height:5px;background:#ffffff22;margin:22px auto;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold),var(--pur));animation:load 1.2s ease forwards}
+@keyframes load{to{width:100%}}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,#a855f733,transparent 65%);transform:translate(-50%,-50%);mix-blend-mode:screen}
+nav{transition:.35s}nav.scrolled{background:#07030dee;border-bottom:1px solid #f5c54244;padding-block:11px;box-shadow:0 12px 40px #000a}
+nav a.active{color:var(--gold);text-shadow:0 0 18px var(--gold)}
+#navprog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
+.divider{height:2px;max-width:1200px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--red),var(--gold),var(--pur),transparent);background-size:200% 100%;animation:divmove 4s linear infinite;opacity:.8}
+@keyframes divmove{to{background-position:200%}}
+.kgrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:thin;cursor:grab}
+.kgrid:active{cursor:grabbing}.kcard{min-width:260px;scroll-snap-align:start}
+.card,.kcard,.stat,.sell a{opacity:0;translate:0 34px;transition:opacity .7s,translate .7s,transform .3s,border-color .3s}
+.card.in,.kcard.in,.stat.in,.sell a.in{opacity:1;translate:0 0}
+#topbtn{position:fixed;right:22px;bottom:22px;z-index:90;width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);background:#140826ee;color:var(--gold);font-size:24px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+#topbtn.show{opacity:1;pointer-events:auto}
+#musicbtn{position:fixed;left:22px;bottom:22px;z-index:90;padding:12px 16px;border-radius:999px;border:1px solid #a855f7;background:#140826ee;color:#fff;cursor:pointer}
+.meter{margin:18px 0}.meter label{display:flex;justify-content:space-between;color:#e7ddff;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.meter .track{height:10px;background:#ffffff1c;margin-top:7px;overflow:hidden}.meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:28px}.tl{border-left:2px solid #f5c54266;padding-left:24px}
+.tl article{position:relative;padding:0 0 28px}.tl article:before{content:"";position:absolute;left:-33px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
+.tl h3{color:var(--gold);margin-bottom:6px}.tl p{color:#cbbde8;line-height:1.6}
+.reader{border:1px solid #f5c54255;background:linear-gradient(160deg,#1d0a30,#09040f);padding:34px}
+.reader blockquote{font-size:clamp(20px,3vw,32px);line-height:1.55;font-family:Georgia,serif;margin:22px 0}
+.tabs button,.reader button{padding:11px 18px;margin:4px;border:1px solid var(--gold);background:transparent;color:#fff;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#000;font-weight:800}
+.parallax-img{will-change:transform}
+@media(max-width:800px){.timeline{grid-template-columns:1fr}#glow{display:none}.kcard{min-width:220px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto;scroll-snap-type:none}}
+</style>
+<div id="loader"><div><div class="kicker">ENTERING</div><h2>ASHEN ✦ VEXION</h2><div class="bar"><i></i></div><p>136 warriors loading…</p></div></div>
+<div id="glow"></div><button id="topbtn" aria-label="Back to top">↑</button><button id="musicbtn">♪ Music: Off</button>
+<script>
+addEventListener('load',()=>setTimeout(()=>loader.classList.add('done'),650));
+const navEl=document.querySelector('nav');navEl.insertAdjacentHTML('beforeend','<i id="navprog"></i>');
+document.querySelectorAll('section').forEach(sec=>sec.insertAdjacentHTML('beforebegin','<div class="divider"></div>'));
+// chapter reader + timeline before sell
+const sellSec=document.getElementById('sell');
+sellSec.insertAdjacentHTML('beforebegin',`<section id="reader" class="reveal"><h2 class="sec">Chapter <span>teaser</span></h2><p class="sub">Two separate worlds. Pick a door.</p><div class="reader"><div class="tabs"><button class="on" data-r="0">Kaelen — Book 1</button><button data-r="1">Vexion — New World</button></div><blockquote id="quote"></blockquote><p id="qmeta" class="sub"></p><button id="prevq">← Prev</button><button id="nextq">Next →</button></div></section>
+<section id="timeline" class="reveal"><h2 class="sec">Two <span>timelines</span></h2><p class="sub">Not connected. Each MC rises in his own world.</p><div class="timeline">
+<div class="tl"><article><h3>Kaelen — Birth & Home</h3><p>Ashford, mother Elira, father Dain, first master Tomas Red.</p></article><article><h3>Seals & Purple</h3><p>Blue, Red and Purple unlock. Aurelion, Golden Dragon God, becomes his friend.</p></article><article><h3>Ashen Throne</h3><p>Kingdom wars end at a door that should never open.</p></article></div>
+<div class="tl"><article><h3>Vexion — Baby of Chains</h3><p>Golden hair, Chainfall, master Orvane, Morvana watching.</p></article><article><h3>Gates of Aura</h3><p>Nine gates. Forcing them tears the body. Gate 9 is Doom — Vexion only.</p></article><article><h3>Doom Throne</h3><p>Gate of Babylon rains. Battles, blood, aura, doom.</p></article></div></div></section>`);
+const teasers=[
+["“The boy had no Seal. That was why every god in the sky turned to look at him.”","Kaelen Ash · Seals · Aurelion his friend"],
+["“Purple is not a colour. Purple is the place where things stop existing.”","Kaelen · Blue + Red · Void Domain"],
+["“The baby was born with golden hair, and the chains in the room began to sing.”","Vexion · New World · Gates of Aura"],
+["“Open the ninth gate, and the world learns the word doom.”","Vexion · Gate of Babylon · Morvana"]];
+let qi=0;const showQ=()=>{quote.textContent=teasers[qi][0];qmeta.textContent=teasers[qi][1];document.querySelectorAll('[data-r]').forEach((b,i)=>b.classList.toggle('on',Math.floor(qi/2)==i))};
+showQ();nextq.onclick=()=>{qi=(qi+1)%4;showQ()};prevq.onclick=()=>{qi=(qi+3)%4;showQ()};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{qi=+b.dataset.r*2;showQ()});
+// power meters
+const meters={pk:[['Purple',96],['Void Domain',98],['Dragon State',90],['Black Hole',100]],pv:[['Gate of Babylon',98],['Doom Gate',100],['Sun Attack',94],['Blood Bending',88]]};
+for(const id in meters)document.getElementById(id).insertAdjacentHTML('afterend',meters[id].map(m=>`<div class="meter"><label><span>${m[0]}</span><b>${m[1]}%</b></label><div class="track"><div class="fill" data-w="${m[1]}"></div></div></div>`).join(''));
+// stagger reveal + meters
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%8*60)+'ms';e.target.classList.add('in');e.target.querySelectorAll?.('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.card,.kcard,.stat,.sell a,.power').forEach(el=>io.observe(el));
+// nav, progress, parallax, active link
+const links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(y/h*100)+'%';navprog.style.width=(y/h*100)+'%';navEl.classList.toggle('scrolled',y>40);topbtn.classList.toggle('show',y>700);
+const bg=document.getElementById('parallax');if(bg)bg.style.translate=`0 ${y*.22}px`;
+document.querySelectorAll('.world img').forEach((img,i)=>{const r=img.parentElement.getBoundingClientRect();img.style.translate=`0 ${(r.top-innerHeight/2)*-.045}px`});
+let cur='';links.forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));if(sec&&sec.getBoundingClientRect().top<220)cur=a.getAttribute('href')});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==cur));
+},{passive:true});
+topbtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// cursor glow
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+// drag horizontal kingdoms
+const kg=document.getElementById('kgrid');let down=false,sx=0,sl=0;
+kg.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=kg.scrollLeft});addEventListener('pointerup',()=>down=false);
+kg.addEventListener('pointermove',e=>{if(down)kg.scrollLeft=sl-(e.clientX-sx)});
+// music placeholder toggle (ambient tone via WebAudio, user-started)
+let audio,on=false;musicbtn.onclick=()=>{on=!on;musicbtn.textContent=on?'♪ Music: On':'♪ Music: Off';if(on&&!audio){audio=new (AudioContext||webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=110;g.gain.value=.025;o.connect(g).connect(audio.destination);o.start();audio._o=o}if(audio)on?audio.resume():audio.suspend()};
+</script><!--V3END-->
+</body></html>
