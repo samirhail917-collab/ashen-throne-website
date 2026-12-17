@@ -131,6 +131,15 @@ h2 .g{color:var(--gold)}h2 .p{color:var(--purple)}h2 .r{color:var(--red)}
 .pack .price{font-family:Georgia,serif;font-size:48px;color:var(--gold)}
 .pack h3{font-size:21px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0}
 .pack p{color:var(--mut);flex:1;margin-bottom:22px}
+/* GAME TRAILERS */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:42px}
+.game{background:linear-gradient(170deg,#1d1138,#0d0818);border:1px solid var(--line);overflow:hidden;transition:.3s}
+.game:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 24px 48px rgba(0,0,0,.55)}
+.game video{width:100%;aspect-ratio:16/9;display:block;background:#000;object-fit:cover}
+.game .in{padding:22px}
+.game h3{font-family:Georgia,serif;font-size:26px;text-transform:uppercase;line-height:1.05}
+.game p{color:var(--mut);margin-top:8px}
+.game .meta{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
 footer{border-top:1px solid var(--line);padding:54px 0 44px;position:relative;z-index:1;background:rgba(5,3,10,.8)}
 .foot{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .foot .big{font-family:Georgia,serif;font-size:clamp(30px,5vw,54px);text-transform:uppercase}
@@ -153,7 +162,7 @@ footer{border-top:1px solid var(--line);padding:54px 0 44px;position:relative;z-
 </style></head><body>
 <div id="progress"></div>
 <nav><div class="wrap navin"><a class="logo" href="#top">ASHEN <b>THRONE</b> × VEXION</a>
-<div class="navlinks"><a href="#worlds">Worlds</a><a href="#gods">Gods</a><a href="#kingdoms">Kingdoms</a><a href="#warriors">136 Warriors</a><a href="#powers">Powers</a><a href="#story">Story</a><a href="#sell">Packs</a></div></div></nav>
+<div class="navlinks"><a href="#worlds">Worlds</a><a href="#gods">Gods</a><a href="#kingdoms">Kingdoms</a><a href="#warriors">136 Warriors</a><a href="#powers">Powers</a><a href="#story">Story</a><a href="#games">Game Trailers</a><a href="#sell">Packs</a></div></div></nav>
 
 <header class="hero" id="top">
 <div class="hero-bg"><img src="assets/img/001-aurelion.jpg" alt="Aurelion, Golden Dragon God"></div>
@@ -256,6 +265,15 @@ footer{border-top:1px solid var(--line);padding:54px 0 44px;position:relative;z-
 <li><b>Morvana</b>The soul collector chooses the boy who kills without thinking.</li>
 <li><b>Fourteen Kingdoms Bleed</b>Foot soldiers kill and die. Aura breaks armies.</li>
 <li><b>Doom Throne</b>36 chapters to the seat at the end of the new world.</li></ul></div>
+</div></div></section>
+
+<section id="games"><div class="wrap reveal">
+<div class="kick">Game Trailers · Watch</div><h2>Game <span class="r">Trailers</span></h2>
+<p class="sub">Dark game worlds in motion — iron, armies, and ash. Tap play, sound on.</p>
+<div class="games">
+<article class="game"><video controls preload="none" playsinline poster="assets/video/game-1-poster.jpg"><source src="assets/video/game-1.mp4" type="video/mp4"></video><div class="in"><div class="meta">Trailer 01 · 0:05</div><h3>Iron Mech</h3><p>A black war machine wakes. Red arms, white eyes, no mercy.</p></div></article>
+<article class="game"><video controls preload="none" playsinline poster="assets/video/game-2-poster.jpg"><source src="assets/video/game-2.mp4" type="video/mp4"></video><div class="in"><div class="meta">Trailer 02 · 1:16</div><h3>Army of the Sun</h3><p>Spears under a burning sun. Kingdoms march, foot soldiers bleed.</p></div></article>
+<article class="game"><video controls preload="none" playsinline poster="assets/video/game-3-poster.jpg"><source src="assets/video/game-3.mp4" type="video/mp4"></video><div class="in"><div class="meta">Trailer 03 · 1:36</div><h3>Ashen Mountains</h3><p>Grey peaks, smoke, and a world that eats feelings.</p></div></article>
 </div></div></section>
 
 <section id="sell"><div class="wrap reveal">
