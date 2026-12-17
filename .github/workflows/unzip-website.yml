@@ -1,0 +1,29 @@
+name: Unzip website
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website hero video
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release download v10-extract --pattern 'ashen-throne-best-website-v10.zip'
+          mkdir -p _extract
+          unzip -o ashen-throne-best-website-v10.zip -d _extract
+          SRC=$(find _extract -name index.html -printf '%h\n' | awk '{print length($0), $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
+          echo "Source directory: $SRC"
+          test -n "$SRC"
+          cp -a "$SRC"/. .
+          rm -rf _extract __MACOSX ashen-throne-best-website-v10.zip .github/workflows/unzip-website.yml
+          find . -name .DS_Store -delete
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Ashen Throne website hero video" || echo "No changes to commit"
+          git push
+          gh release delete v10-extract --yes --cleanup-tag || true
