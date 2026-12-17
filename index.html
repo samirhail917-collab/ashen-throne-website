@@ -165,6 +165,10 @@ nav a.active{color:var(--gold);text-shadow:0 0 18px var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto;scroll-snap-type:none}}
 </style>
 <div id="loader"><div><div class="kicker">ENTERING</div><h2>ASHEN ✦ VEXION</h2><div class="bar"><i></i></div><p>136 warriors loading…</p></div></div>
+<script>
+// Loader fallback: hide after 2.5s no matter what (slow/missing images or later JS errors must never trap the page).
+(function(){var l=document.getElementById('loader');if(!l)return;var hide=function(){l.classList.add('done');setTimeout(function(){l.style.display='none'},800)};setTimeout(hide,2500);addEventListener('load',function(){setTimeout(hide,650)});l.addEventListener('click',hide);})();
+</script>
 <div id="glow"></div><button id="topbtn" aria-label="Back to top">↑</button><button id="musicbtn">♪ Music: Off</button>
 <script>
 addEventListener('load',()=>setTimeout(()=>loader.classList.add('done'),650));
@@ -207,4 +211,62 @@ kg.addEventListener('pointermove',e=>{if(down)kg.scrollLeft=sl-(e.clientX-sx)});
 // music placeholder toggle (ambient tone via WebAudio, user-started)
 let audio,on=false;musicbtn.onclick=()=>{on=!on;musicbtn.textContent=on?'♪ Music: On':'♪ Music: Off';if(on&&!audio){audio=new (AudioContext||webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=110;g.gain.value=.025;o.connect(g).connect(audio.destination);o.start();audio._o=o}if(audio)on?audio.resume():audio.suspend()};
 </script><!--V3END-->
+
+<style id="v4-3d">
+:root{--gold:#f5c542;--purple:#a855f7;--red:#ef4444}
+body{perspective:1200px;overflow-x:hidden}
+.hero{transform-style:preserve-3d}
+.hero h1{transform:translateZ(70px);text-shadow:0 0 18px #a855f788,0 0 42px #ef444466,4px 4px 0 #000}
+.hero .bg{transform:scale(1.12);will-change:transform}
+#throne3d{position:relative;min-height:72vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3b0764 0,#17051f 42%,#050505 78%)}
+#throneCanvas{position:absolute;inset:0;width:100%;height:100%}
+.throne-copy{position:relative;z-index:2;text-align:center;padding:2rem;transform-style:preserve-3d;pointer-events:none}
+.throne-copy h2{font-size:clamp(2.4rem,8vw,6rem);letter-spacing:.08em;margin:.2rem;text-shadow:0 0 30px #f5c54299,0 10px 30px #000}
+.throne-copy p{max-width:640px;margin:auto;color:#e7e5e4}
+.depth{transform-style:preserve-3d;will-change:transform}
+.card,.world,.power,.sell>*,.kcard{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover,.world:hover{box-shadow:0 30px 70px #000c,0 0 0 1px #f5c54266,0 0 42px #a855f755}
+.card img,.world img{transform:translateZ(28px)}
+.card h3,.world h3{transform:translateZ(42px)}
+.flip3d{position:relative}
+.flip3d:hover{transform:perspective(1000px) rotateY(8deg) rotateX(-4deg) translateY(-8px)}
+.ringwrap{perspective:1100px}
+.ring{animation-duration:14s!important;transform-style:preserve-3d;filter:drop-shadow(0 0 24px #f5c54255)}
+.ring>*{backface-visibility:hidden;box-shadow:0 18px 45px #000a,0 0 22px #a855f744}
+.reveal{transform:perspective(1100px) rotateX(7deg) translateY(46px);opacity:.25;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.reveal.in,.reveal.visible{transform:none;opacity:1}
+.gloworb{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,#a855f733,transparent 65%);filter:blur(10px);mix-blend-mode:screen}
+@media(max-width:700px){#throne3d{min-height:58vh}.ring{animation-duration:10s!important}.card img{transform:none}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none!important}.reveal{transform:none;opacity:1}}
+</style>
+
+<section id="throne3d" aria-label="3D Ashen Throne"><canvas id="throneCanvas"></canvas><div class="throne-copy depth"><div class="kicker">THE EMPTY SEAT</div><h2>ASHEN THRONE</h2><p>Move your mouse. The throne turns in 3D — gold for Vexion's Doom Gate, purple flame for Kaelen. Two worlds. One seat nobody can hold.</p></div></section>
+<div class="gloworb" id="gloworb"></div>
+<script id="v4-js">
+(()=>{const worlds=document.getElementById('worlds'),throne=document.getElementById('throne3d');
+if(worlds&&throne)worlds.before(throne);
+document.querySelectorAll('.power,.sell>*').forEach(e=>e.classList.add('flip3d'));
+let mx=.5,my=.5;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;
+const g=document.getElementById('gloworb');if(g)g.style.transform=`translate(${e.clientX-210}px,${e.clientY-210}px)`;
+const hero=document.querySelector('.hero .bg');if(hero)hero.style.transform=`scale(1.14) translate(${(mx-.5)*-26}px,${(my-.5)*-18}px)`;
+document.querySelectorAll('.throne-copy').forEach(e=>e.style.transform=`perspective(900px) rotateY(${(mx-.5)*14}deg) rotateX(${(.5-my)*10}deg) translateZ(40px)`);},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{document.querySelectorAll('section').forEach(sec=>{const r=sec.getBoundingClientRect();const c=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));sec.style.setProperty('--scroll3d',c);});},{passive:true});
+const cv=document.getElementById('throneCanvas'),ctx=cv.getContext('2d');let W,H,t=0;
+const pts=Array.from({length:260},(_,i)=>{const a=Math.random()*Math.PI*2,r=80+Math.random()*260;return{x:Math.cos(a)*r,y:(Math.random()-.5)*360,z:Math.sin(a)*r,c:i%3?'#f5c542':'#c084fc',s:1+Math.random()*2.4}});
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}size();addEventListener('resize',size);
+function drawThrone(cx,cy,scale,rot){ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.rotate(Math.sin(rot)*.04);
+ctx.shadowColor='#f5c542';ctx.shadowBlur=34;const grad=ctx.createLinearGradient(0,-190,0,190);grad.addColorStop(0,'#fde68a');grad.addColorStop(.45,'#92400e');grad.addColorStop(1,'#1c0a00');ctx.fillStyle=grad;
+ctx.beginPath();ctx.moveTo(-92,150);ctx.lineTo(-72,-118);ctx.lineTo(-38,-178);ctx.lineTo(0,-92);ctx.lineTo(38,-178);ctx.lineTo(72,-118);ctx.lineTo(92,150);ctx.closePath();ctx.fill();
+ctx.fillStyle='#2e1065';ctx.fillRect(-58,-54,116,150);ctx.strokeStyle='#f5c542';ctx.lineWidth=5;ctx.strokeRect(-58,-54,116,150);
+ctx.beginPath();ctx.arc(0,-112,30,0,7);ctx.fillStyle='#a855f7';ctx.shadowColor='#a855f7';ctx.shadowBlur=44;ctx.fill();
+ctx.fillStyle='#111';ctx.fillRect(-128,142,256,24);ctx.restore()}
+function frame(){t+=.008;ctx.clearRect(0,0,W,H);const cx=W/2,cy=H/2,rot=t+(mx-.5)*1.4,tilt=(my-.5)*.7;
+for(const p of pts){const x=p.x*Math.cos(rot)-p.z*Math.sin(rot),z=p.x*Math.sin(rot)+p.z*Math.cos(rot),y=p.y*Math.cos(tilt)-z*Math.sin(tilt)*.35,f=620/(620+z+260);
+ctx.globalAlpha=.25+f*.75;ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(cx+x*f*devicePixelRatio,cy+y*f*devicePixelRatio,p.s*f*devicePixelRatio,0,7);ctx.fill()}
+ctx.globalAlpha=1;drawThrone(cx,cy,Math.min(W,H)/560*devicePixelRatio,rot);
+ctx.strokeStyle='#f5c54288';ctx.lineWidth=2*devicePixelRatio;ctx.beginPath();ctx.ellipse(cx,cy+178*devicePixelRatio,230*devicePixelRatio,42*devicePixelRatio,0,0,7);ctx.stroke();
+requestAnimationFrame(frame)}frame();})();
+</script>
 </body></html>
